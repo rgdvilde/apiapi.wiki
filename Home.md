@@ -1,3 +1,5 @@
+# Adapting an open source api collection framework to support durable addition and publication of IoT sensor data using state of the art standards.
+
 ## Thesis goals
 * Extend the apiapi framework to facilitate simple addition of external sensors.
 * Set up an IoT sensor map which combines multiple open data endpoints
@@ -6,10 +8,12 @@
 
 ### Extend the apiapi framework to facilitate simple addition of external sensors.
 
-To achieve this goal two different steps have to be taken:
+First create a state of the art overview of the current used web service protocols and select one to use in this project. 
+
+Further, to make the POC two steps have to be taken:
   * Alter the back end to facilitate these external addition requests
 
-    I will implement an API endpoint that will accept formatted post requests with information about the sensor to add. This endpoint will be open to the public so will have to be secure.
+    Depending on the chosen protocol this implementation will vary. The core feature is that administrator is able to see and judge addition requests in an simple and straightforward manner.
 
   * Create a front end interface where the user can register the sensor
 
