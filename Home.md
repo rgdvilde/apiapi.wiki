@@ -30,7 +30,45 @@ I will set up a server which hosts and apiapi and IoT map sensor. I will use thi
 
 I will make an overview and evaluation of the different standards/specifications that exist for representing sensor data. I will implement this specification in the hosted server as mentioned above.
 
+From this two research questions can be defined
 
+### Research Questions
+
+* Which web service is best fit to facilitate the addition of a sensor to the ApiApi platform?
+* Which specification used for publication of the sensor data is able to cope with the wide variety in IoT devices?
+
+## Web services
+
+WADL: https://www.w3.org/Submission/wadl/
+
+WSDL: https://www.w3.org/TR/wsdl.html
+
+OWL-S: https://www.w3.org/Submission/OWL-S/
+
+### SOAP
+
+see paper 1
+
+does carry state
+
+### REST
+
+see paper 1
+does not carry state (needs to be handles client side) (https://www.guru99.com/comparison-between-web-services.html)
+
+
+## Papers
+
+| Name | Topic | Links |
+| ---- | ---- | ----
+| Comparison of SOAP and REST Based Web Services Using Software Evaluation Metrics | WS | https://ieeexplore.ieee.org/abstract/document/5429290 |
+| SemSOS: Semantic Sensor Observation Service  | SS | https://www.researchgate.net/publication/224501992_SemSOS_Semantic_sensor_Observation_Service | LDaaSWS: Toward Linked Data as a Semantic Web
+Service  | WS | https://www.researchgate.net/publication/277715707_LDaaSWS_Toward_Linked_Data_as_a_Semantic_Web_Service
+| Linked Sensor Data: RESTfully serving RDF and GML | WS | https://eprints.soton.ac.uk/271743/1/ssn09-krp-03.pdf
+
+### Comparison of SOAP and REST Based Web Services Using Software Evaluation Metrics
+
+The paper compares Rest and SOAP based web services based on several criteria of which the most intersting are execution speed, functionality, complexity and efficiency. REST excels in  execution speed (4 times fasater), complexity and efficiency (uses caching, load balancing). SOAP is more functional since it supports asynchornous requests and is not bound to HTTP. The paper concludes by stating that REST is prefered in 'projects that require greater scalability, compatibility and performance'. SOAP is prefered in projects that require security and reliability.
 
 ## Documentation
 
