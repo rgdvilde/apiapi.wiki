@@ -3,10 +3,12 @@
 ![alt text](./img/Questions.png "Questions")
 
 [What are the sensors used in IOT?](#IOTsensors)
+[What model supports the variety of IOT sensors](#model)
+[How to add your sensor to the registry](#add)
+[Which web service to use](#webservice)
+[How to link APIAPI - IOT registry](#maplink)
 
-<a name="IOTsensors"/>
 
-## what are the sensors used in IOT?
 
 ## Thesis goals
 * Extend the apiapi framework to facilitate simple addition of external sensors.
@@ -44,6 +46,32 @@ From this two research questions can be defined
 
 * What web service is best fit to facilitate the addition of a sensor to the ApiApi platform?
 * Which specification can be used to publish the sensor data on the ApiApi platform?
+
+
+<a name="IOTsensors"/>
+
+## what are the sensors used in IOT?
+
+<object data="./res/IOTsensors.pdf" type="application/pdf" width="700px" height="700px">
+    <embed src="./res/IOTsensors.pdf">
+        <p>This browser does not support PDFs. Please download the PDF to view it: <a href="./res/IOTsensors.pdf">Download PDF</a>.</p>
+    </embed>
+</object>
+
+
+<a name="model"/>
+
+## Sensor Description
+
+### NGSI 
+https://fiware-datamodels.readthedocs.io/en/latest/Device/DeviceModel/doc/spec/index.html
+
+
+### SOSA
+https://www.w3.org/TR/vocab-ssn/
+
+
+<a name="webservice"/>
 
 ## Web services
 
@@ -106,17 +134,6 @@ https://www.tutorialspoint.com/soap/what_is_soap.htm
 https://www.guru99.com/comparison-between-web-services.html
 https://leapgraph.com/rest-api-alternatives
 
-## Sensor Description
-
-
-
-### NGSI 
-https://fiware-datamodels.readthedocs.io/en/latest/Device/DeviceModel/doc/spec/index.html
-
-
-### SOSA
-https://www.w3.org/TR/vocab-ssn/
-
 
 ## Papers
 
@@ -165,6 +182,8 @@ Method to query linked data using GrapQL by convertering the graphql query to sp
 ### APIAPI
 
 An API description provid by Jef: https://apiapi-dev.herokuapp.com/api-docs/
+
+<a name="maplink"/>
 
 ### IoT Map
 
