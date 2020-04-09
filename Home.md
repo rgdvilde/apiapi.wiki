@@ -2,7 +2,9 @@
  
 ![alt text](./img/Questions.png "Questions")
 
-[What are the sensors used in IOT?](#what_are_the_sensors_used_in_IOT?)
+[What are the sensors used in IOT?](#IOTsensors)
+
+<a name="IOTsensors"/>
 
 ## what are the sensors used in IOT?
 
