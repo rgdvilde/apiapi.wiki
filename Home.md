@@ -2,9 +2,9 @@
  
 ![alt text](./img/Questions.png "Questions")
 
-[What are the sensors used in IOT](#what_are_the_sensors_used_in_IOT)
+[What are the sensors used in IOT?](#what_are_the_sensors_used_in_IOT?)
 
-## what_are_the_sensors_used_in_IOT
+## what are the sensors used in IOT?
 
 ## Thesis goals
 * Extend the apiapi framework to facilitate simple addition of external sensors.
