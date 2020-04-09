@@ -34,8 +34,8 @@ From this two research questions can be defined
 
 ### Research Questions
 
-* Which web service is best fit to facilitate the addition of a sensor to the ApiApi platform?
-* Which specification used for publication of the sensor data is able to cope with the wide variety in IoT devices?
+* What web service is best fit to facilitate the addition of a sensor to the ApiApi platform?
+* Which specification can be used to publish the sensor data on the ApiApi platform?
 
 ## Web services
 
@@ -45,30 +45,112 @@ WSDL: https://www.w3.org/TR/wsdl.html
 
 OWL-S: https://www.w3.org/Submission/OWL-S/
 
+GML: https://www.w3.org/Mobile/posdep/GMLIntroduction.html
+
 ### SOAP
 
 see paper 1
 
 does carry state
 
+'Other frameworks including CORBA, DCOM, and Java RMI provide similar functionality to SOAP, but SOAP messages are written entirely in XML and are therefore uniquely platform- and language-independent.'
+https://www.tutorialspoint.com/soap/what_is_soap.htm
+
 ### REST
 
-see paper 1
 does not carry state (needs to be handles client side) (https://www.guru99.com/comparison-between-web-services.html)
+
+###  GraphQL
+
+https://graphql.org/
+
+### Falcor
+
+https://netflix.github.io/falcor/
+
+### RPC
+
+### Json API
+
+https://jsonapi.org/
+
+### Odata
+
+https://www.odata.org/
+
+### SPARQL 
+
+### others
+
+'Messaging is the major alternative to REST & SOAP that's still in use - so things like JMS, RabbitMQ and so on. You can create some highly complex, distributed systems using message passing.
+Distributed object services like COM, Corba, EJBs. They're not really as popular today as they used to be but you certainly can find them knocking around.
+There's also Java RMI, in fact most languages have a language specific mechanism for remote procedure calls. In a homogeneous environment they can be used as the basis of a distributed architecture.'
+https://stackoverflow.com/questions/36101446/alternatives-to-rest-api-pattern/40208024
+
+
+https://www.rabbitmq.com/
+
+https://kafka.apache.org/
+
+### Other sources
+
+https://www.tutorialspoint.com/soap/what_is_soap.htm
+https://www.guru99.com/comparison-between-web-services.html
+https://leapgraph.com/rest-api-alternatives
+
+## Sensor Description
+
+
+
+### NGSI 
+https://fiware-datamodels.readthedocs.io/en/latest/Device/DeviceModel/doc/spec/index.html
+
+
+### SOSA
+https://www.w3.org/TR/vocab-ssn/
 
 
 ## Papers
 
-| Name | Topic | Links |
-| ---- | ---- | ----
-| Comparison of SOAP and REST Based Web Services Using Software Evaluation Metrics | WS | https://ieeexplore.ieee.org/abstract/document/5429290 |
-| SemSOS: Semantic Sensor Observation Service  | SS | https://www.researchgate.net/publication/224501992_SemSOS_Semantic_sensor_Observation_Service | LDaaSWS: Toward Linked Data as a Semantic Web
-Service  | WS | https://www.researchgate.net/publication/277715707_LDaaSWS_Toward_Linked_Data_as_a_Semantic_Web_Service
-| Linked Sensor Data: RESTfully serving RDF and GML | WS | https://eprints.soton.ac.uk/271743/1/ssn09-krp-03.pdf
+WS: Web Service
+SS: Sensor Semantics
+N: Not interesting
+
+| Name | Topic | Link | Searchterm |
+| ---- | ---- | ---- | --- |
+| Comparison of SOAP and REST Based Web Services Using Software Evaluation Metrics | WS | https://ieeexplore.ieee.org/abstract/document/5429290 | google scholar, web service sensor
+| SemSOS: Semantic Sensor Observation Service  | SS | https://www.researchgate.net/publication/224501992_SemSOS_Semantic_sensor_Observation_Service | google scholar, web service sensor
+LDaaSWS: Toward Linked Data as a Semantic Web Service  | WS | https://www.researchgate.net/publication/277715707_LDaaSWS_Toward_Linked_Data_as_a_Semantic_Web_Service | google scholar, web service sensor
+| Linked Sensor Data: RESTfully serving RDF and GML | WS | https://eprints.soton.ac.uk/271743/1/ssn09-krp-03.pdf | google scholar, web service sensor
+| Distributed semantic sensor web architecture | N | https://www.researchgate.net/profile/Hoan_Suk_Choi/publication/261074491_Distributed_semantic_sensor_web_architecture/links/57c4e22f08ae9b0c824c29cc/Distributed-semantic-sensor-web-architecture.pdf | google scholar, web service sensor
+| A distributed geospatial infrastructure for Sensor Web | WS | https://www.sciencedirect.com/science/article/pii/S0098300404001979 |  google scholar, web service sensor
+| GraphQL­LD: Linked Data Querying with GraphQL || https://biblio.ugent.be/publication/8578324/file/8579408.pdf | google scholar, GraphQL
+| Semantics and Complexity of GraphQL | N | https://dl.acm.org/doi/pdf/10.1145/3178876.3186014 | google scholar, GraphQL
+| Bridges between GraphQL and RDF || https://www.w3.org/Data/events/data-ws-2019/assets/position/Ruben%20Taelman.pdf | google scholar, GraphQL
 
 ### Comparison of SOAP and REST Based Web Services Using Software Evaluation Metrics
 
-The paper compares Rest and SOAP based web services based on several criteria of which the most intersting are execution speed, functionality, complexity and efficiency. REST excels in  execution speed (4 times fasater), complexity and efficiency (uses caching, load balancing). SOAP is more functional since it supports asynchornous requests and is not bound to HTTP. The paper concludes by stating that REST is prefered in 'projects that require greater scalability, compatibility and performance'. SOAP is prefered in projects that require security and reliability.
+The paper compares Rest and SOAP based web services based on several criteria of which the most intersting are execution speed, functionality, complexity and efficiency. REST excels in  execution speed (4 times faster), complexity and efficiency (uses caching, load balancing). SOAP is more functional since it supports asynchornous requests and is not bound to HTTP. The paper concludes by stating that REST is prefered in 'projects that require greater scalability, compatibility and performance'. SOAP is prefered in projects that require security and reliability.
+
+### Linked Sensor Data: RESTfully serving RDF and GML
+
+The paper describes the creation of a REST endpoint that serves both GML as RDF data. Sensor data from coastal sensors is used. The papers also describes some compatibility problems.
+
+### LDaaSWS: Toward Linked Data as a Semantic Web Service
+
+The paper proposes an extension of the OWL-S library to support SPARQL queries.
+
+### SemSOS: Semantic Sensor Observation Service
+
+The papers proposes an extension of the SOS onthology that allows for modelling more high level information
+
+### A distributed geospatial infrastructure for Sensor Web
+
+Outdated (2003) description of a pre rest web service that allows for geospatial retrieval of sensor data.
+
+### GraphQL­LD: Linked Data Querying with GraphQL
+
+Method to query linked data using GrapQL by convertering the graphql query to sparql, and in turn converting the sparql response to graphql, clientside.
 
 ## Documentation
 
@@ -78,7 +160,7 @@ An API description provid by Jef: https://apiapi-dev.herokuapp.com/api-docs/
 
 ### IoT Map
 
-gihtub: https://github.com/lab9k/Internet-of-Things-Registry
+github: https://github.com/lab9k/Internet-of-Things-Registry
 
 To run, use following environment variables (in a .env file in the root dir)
 
