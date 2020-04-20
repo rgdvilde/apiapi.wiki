@@ -2,66 +2,82 @@
  
 ![alt text](./img/Questions.png "Questions")
 
-[What are the sensors used in IOT?](#IOTsensors)
-[What model supports the variety of IOT sensors](#model)
-[How to add your sensor to the registry](#add)
-[Which web service to use](#webservice)
-[How to link APIAPI - IOT registry](#maplink)
-
-
-
-## Thesis goals
-* Extend the apiapi framework to facilitate simple addition of external sensors.
-* Set up an IoT sensor map which combines multiple open data endpoints
-* Add my own sensor the sensor map
-* Write recommendation about which specification to use for publication of iot-sensor data.
-
-### Extend the apiapi framework to facilitate simple addition of external sensors.
-
-First create a state of the art overview of the current used web service protocols and select one to use in this project. 
-
-Further, to make the POC two steps have to be taken:
-  * Alter the back end to facilitate these external addition requests
-
-    Depending on the chosen protocol this implementation will vary. The core feature is that administrator is able to see and judge addition requests in an simple and straightforward manner.
-
-  * Create a front end interface where the user can register the sensor
-
-    I will create/adapt a front end interface where the user is able to map their sensor and data output to the required format for addition in the API collection.
-
-
-### Set up an IoT sensor map which combines multiple open data endpoints
-
-I will set up a server which hosts and apiapi and IoT map sensor. I will use this server to combine different available open API's into one endpoint. Users will be able to add their own sensors due to the above mentioned functionality.
-
-### Add my own sensor the sensor map
-
-### Write recommendation about which specification to use for publication of iot-sensor data.
-
-I will make an overview and evaluation of the different standards/specifications that exist for representing sensor data. I will implement this specification in the hosted server as mentioned above.
-
-From this two research questions can be defined
-
-### Research Questions
-
-* What web service is best fit to facilitate the addition of a sensor to the ApiApi platform?
-* Which specification can be used to publish the sensor data on the ApiApi platform?
-
+* [What are the sensors used in IOT?](#IOTsensors)
+* [What model supports the variety of IOT sensors](#model)
+* [How to add your sensor to the registry](#add)
+* [Which web service to use](#webservice)
+* [How to link APIAPI - IOT registry](#maplink)
 
 <a name="IOTsensors"/>
 
 ## what are the sensors used in IOT?
 
-<object data="./res/IOTsensors.pdf" type="application/pdf" width="700px" height="700px">
-    <embed src="./res/IOTsensors.pdf">
-        <p>This browser does not support PDFs. Please download the PDF to view it: <a href="./res/IOTsensors.pdf">Download PDF</a>.</p>
-    </embed>
-</object>
 
+<a name="deelfietsrek"/>
+
+| sensor | 
+| ---- |
+| [deelfietsrek](#deelfietsrek) | 
+| [fietsrek](#fietsrek) | 
+| [wifi](#wifi) | 
+| [smart lighting](#smartlighting) | 
+| [camera](#camera) | 
+| [safe crossing](#safecrossing) | 
+| [parkeergarage](#parkeergarage) | 
+| [deelwagens](#deelwagens) | 
+| [parkeerplaatsen](#parkeerplaatsen) | 
+
+### deelfietsrek
+
+https://data.stad.gent/explore/dataset/donkey-republic-beschikbaarheid-deelfietsen-per-station/table/
+https://data.stad.gent/explore/dataset/blue-bike-deelfietsen-gent-dampoort/table/
+https://data.stad.gent/explore/dataset/blue-bike-deelfietsen-gent-sint-pieters-st-denijslaan/table/
+https://data.stad.gent/explore/dataset/blue-bike-deelfietsen-gent-sint-pieters-m-hendrikaplein/table/
+https://data.stad.gent/explore/dataset/donkey-republic-deelfietsen-stations-locaties/table/
+
+### fietsrek
+
+https://data.stad.gent/explore/dataset/real-time-bezettingen-fietsenstallingen-gent/table/
+
+<a name="wifi"/>
+<a name="smartlighting"/>
+<a name="camera"/>
+<a name="safecrossing"/>
+
+
+<a name="parkeergarage"/>
+
+### parkeergarage
+
+https://data.stad.gent/explore/dataset/bezetting-parkeergarages-real-time/table/
+
+<a name="deelwagens"/>
+
+### deelwagens
+
+https://data.stad.gent/explore/dataset/real-time-locaties-deelwagen-partago/table/
+https://data.stad.gent/explore/dataset/cambio-standplaatsen/table/
+
+<a name="parkeerplaatsen"/>
+
+### parkeerplaatsen
+
+https://data.stad.gent/explore/dataset/straatparkeerplaatsen-gent
+
+<a name="deelwagens"/>
+
+### deelwagens
+
+https://data.stad.gent/explore/dataset/real-time-locaties-deelwagen-partago/table/
 
 <a name="model"/>
 
 ## Sensor Description
+
+| metric |  explenation | 
+| ---- | ---- |
+| universality |  To which extend is the model able to discribe the different kinds of iot sensors | 
+| support |  What is the support of the mode | 
 
 ### NGSI 
 https://fiware-datamodels.readthedocs.io/en/latest/Device/DeviceModel/doc/spec/index.html
@@ -69,8 +85,6 @@ https://fiware-datamodels.readthedocs.io/en/latest/Device/DeviceModel/doc/spec/i
 
 ### SOSA
 https://www.w3.org/TR/vocab-ssn/
-
-
 <a name="webservice"/>
 
 ## Web services
@@ -83,11 +97,16 @@ OWL-S: https://www.w3.org/Submission/OWL-S/
 
 GML: https://www.w3.org/Mobile/posdep/GMLIntroduction.html
 
+### Evaluation metrics
+
+| Metric | 
+| ---- |
+| Performance | 
+| Complexity | 
+| Ease of us | 
+
 ### SOAP
 
-see paper 1
-
-does carry state
 
 'Other frameworks including CORBA, DCOM, and Java RMI provide similar functionality to SOAP, but SOAP messages are written entirely in XML and are therefore uniquely platform- and language-independent.'
 https://www.tutorialspoint.com/soap/what_is_soap.htm
@@ -133,8 +152,6 @@ https://kafka.apache.org/
 https://www.tutorialspoint.com/soap/what_is_soap.htm
 https://www.guru99.com/comparison-between-web-services.html
 https://leapgraph.com/rest-api-alternatives
-
-
 ## Papers
 
 WS: Web Service
@@ -176,7 +193,6 @@ Outdated (2003) description of a pre rest web service that allows for geospatial
 ### GraphQL­LD: Linked Data Querying with GraphQL
 
 Method to query linked data using GrapQL by convertering the graphql query to sparql, and in turn converting the sparql response to graphql, clientside.
-
 ## Documentation
 
 ### APIAPI
