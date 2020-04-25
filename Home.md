@@ -2,12 +2,49 @@
  
 ![alt text](./img/Questions.png "Questions")
 
-* [What are the sensors used in IOT?](#IOTsensors)
-* [What model supports the variety of IOT sensors](#model)
-* [How to add your sensor to the registry](#add)
-* [Which web service to use](#webservice)
-* [How to link APIAPI - IOT registry](#maplink)
+[What are the sensors used in IOT?](#IOTsensors)
+[What model supports the variety of IOT sensors](#model)
+[How to add your sensor to the registry](#add)
+[Which web service to use](#webservice)
+[How to link APIAPI - IOT registry](#maplink)
 
+## Thesis goals
+
+* Extend the apiapi framework to facilitate simple addition of external sensors.
+* Set up an IoT sensor map which combines multiple open data endpoints
+* Add my own sensor the sensor map
+* Write recommendation about which specification to use for publication of iot-sensor data.
+
+### Extend the apiapi framework to facilitate simple addition of external sensors.
+
+First create a state of the art overview of the current used web service protocols and select one to use in this project. 
+
+Further, to make the POC two steps have to be taken:
+  * Alter the back end to facilitate these external addition requests
+
+    Depending on the chosen protocol this implementation will vary. The core feature is that administrator is able to see and judge addition requests in an simple and straightforward manner.
+
+  * Create a front end interface where the user can register the sensor
+
+    I will create/adapt a front end interface where the user is able to map their sensor and data output to the required format for addition in the API collection.
+
+
+### Set up an IoT sensor map which combines multiple open data endpoints
+
+I will set up a server which hosts and apiapi and IoT map sensor. I will use this server to combine different available open API's into one endpoint. Users will be able to add their own sensors due to the above mentioned functionality.
+
+### Add my own sensor the sensor map
+
+### Write recommendation about which specification to use for publication of iot-sensor data.
+
+I will make an overview and evaluation of the different standards/specifications that exist for representing sensor data. I will implement this specification in the hosted server as mentioned above.
+
+From this two research questions can be defined
+
+### Research Questions
+
+* What web service is best fit to facilitate the addition of a sensor to the ApiApi platform?
+* Which specification can be used to publish the sensor data on the ApiApi platform?
 <a name="IOTsensors"/>
 
 ## what are the sensors used in IOT?
@@ -135,6 +172,42 @@ https://www.odata.org/
 
 ### SPARQL 
 
+### Sensorsthings
+
+https://en.wikipedia.org/wiki/SensorThings_API
+https://en.wikipedia.org/wiki/SensorThings_API
+
+(Kind off) Restfull web service that users Odata protocol.
+It uses json to respond
+Real time sensor data can be published using the MQTT subsribtion model
+it uses a predefined data model being a model that is based on the ISO 19156 
+Supports linked data
+
+![alt text](./img/SensorThings_API_data_model.svg.png "Questions")
+
+|  | 	OGC SensorThings API | 	OGC Sensor Observation Service (SOS) | 
+| ---- | ---- | ---- |
+| Encoding | 	JSON | 	XML | 
+| Architecture Style | 	Resource Oriented Architecture | 	Service Oriented Architecture | 
+| Binding | 	REST | 	SOAP | 
+| Inserting new sensors or observations | 	HTTP POST (e.g. |  CRUD) | 	using SOS specific interfaces |  e.g. |  RegisterSensor() |  InsertObservation() | 
+| Deleting existing sensors | 	HTTP DELETE | 	using SOS specific interfaces |  i.e. |  DeleteSensor() | 
+| Pagination | 	$top $skip $nextLink | 	Not Supported | 
+| Pub/Sub Support | 	MQTT and SensorThings MQTT Extension | 	Not Supported | 
+| Updating properties of existing sensors or observations | 	HTTP PATCH and JSON PATCH | 	Not Supported | 
+| Deleting observations | 	HTTP DELETE | 	Not Supported | 
+| Linked data support | 	JSON-LD | 	Not Supported | 
+| Return only the properties selected by the client | 	$select | 	Not Supported | 
+| Return multiple O&M entities (e.g. |  FeatureOfInterest and Observation) in one request/response | 	$expand | 	Not Supporte | 
+
+### OGC Sensor Observation Service (SOS)
+
+https://en.wikipedia.org/wiki/Sensor_Observation_Service
+
+Older deprecated OGC sensor api standard, uses soap and xml. Does not support real time data. does not support linke data.
+
+
+
 ### others
 
 'Messaging is the major alternative to REST & SOAP that's still in use - so things like JMS, RabbitMQ and so on. You can create some highly complex, distributed systems using message passing.
@@ -169,6 +242,7 @@ LDaaSWS: Toward Linked Data as a Semantic Web Service  | WS | https://www.resear
 | GraphQL­LD: Linked Data Querying with GraphQL || https://biblio.ugent.be/publication/8578324/file/8579408.pdf | google scholar, GraphQL
 | Semantics and Complexity of GraphQL | N | https://dl.acm.org/doi/pdf/10.1145/3178876.3186014 | google scholar, GraphQL
 | Bridges between GraphQL and RDF || https://www.w3.org/Data/events/data-ws-2019/assets/position/Ruben%20Taelman.pdf | google scholar, GraphQL
+| A Review of Semantic Sensor Technologies in Internet of Things Architectures | SS | http://downloads.hindawi.com/journals/complexity/2019/6473160.pdf | google, semantic sensor description |
 
 ### Comparison of SOAP and REST Based Web Services Using Software Evaluation Metrics
 
