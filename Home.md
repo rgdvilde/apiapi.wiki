@@ -183,14 +183,14 @@ Real time sensor data can be published using the MQTT subsribtion model
 it uses a predefined data model being a model that is based on the ISO 19156 
 Supports linked data
 
-![alt text](./img/SensorThings_API_data_model.svg.png "Questions")
+![alt text](./img/SensorThings_API_data_model.svg.png "SensorThings_API_data_model")
 
 |  | 	OGC SensorThings API | 	OGC Sensor Observation Service (SOS) | 
 | ---- | ---- | ---- |
 | Encoding | 	JSON | 	XML | 
 | Architecture Style | 	Resource Oriented Architecture | 	Service Oriented Architecture | 
 | Binding | 	REST | 	SOAP | 
-| Inserting new sensors or observations | 	HTTP POST (e.g. |  CRUD) | 	using SOS specific interfaces |  e.g. |  RegisterSensor() |  InsertObservation() | 
+| Inserting new sensors or observations | 	HTTP POST (e.g. CRUD) | 	using SOS specific interfaces |  e.g. RegisterSensor() InsertObservation() | 
 | Deleting existing sensors | 	HTTP DELETE | 	using SOS specific interfaces |  i.e. |  DeleteSensor() | 
 | Pagination | 	$top $skip $nextLink | 	Not Supported | 
 | Pub/Sub Support | 	MQTT and SensorThings MQTT Extension | 	Not Supported | 
@@ -199,6 +199,7 @@ Supports linked data
 | Linked data support | 	JSON-LD | 	Not Supported | 
 | Return only the properties selected by the client | 	$select | 	Not Supported | 
 | Return multiple O&M entities (e.g. |  FeatureOfInterest and Observation) in one request/response | 	$expand | 	Not Supporte | 
+source: https://en.wikipedia.org/wiki/SensorThings_API#Comparison_between_OGC_SensorThings_API_and_OGC_Sensor_Observation_Services
 
 ### OGC Sensor Observation Service (SOS)
 
