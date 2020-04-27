@@ -45,6 +45,7 @@ From this two research questions can be defined
 
 * What web service is best fit to facilitate the addition of a sensor to the ApiApi platform?
 * Which specification can be used to publish the sensor data on the ApiApi platform?
+
 <a name="IOTsensors"/>
 
 ## what are the sensors used in IOT?
@@ -62,7 +63,8 @@ From this two research questions can be defined
 | [safe crossing](#safecrossing) | 
 | [parkeergarage](#parkeergarage) | 
 | [deelwagens](#deelwagens) | 
-| [parkeerplaatsen](#parkeerplaatsen) | 
+| [parkeerplaatsen](#parkeerplaatsen)
+ | 
 
 ### deelfietsrek
 
@@ -107,6 +109,7 @@ https://data.stad.gent/explore/dataset/straatparkeerplaatsen-gent
 
 https://data.stad.gent/explore/dataset/real-time-locaties-deelwagen-partago/table/
 
+
 <a name="model"/>
 
 ## Sensor Description
@@ -114,7 +117,7 @@ https://data.stad.gent/explore/dataset/real-time-locaties-deelwagen-partago/tabl
 | metric |  explenation | 
 | ---- | ---- |
 | universality |  To which extend is the model able to discribe the different kinds of iot sensors | 
-| support |  What is the support of the mode | 
+| support |  What is the support of the model | 
 
 ### NGSI 
 https://fiware-datamodels.readthedocs.io/en/latest/Device/DeviceModel/doc/spec/index.html
@@ -122,6 +125,11 @@ https://fiware-datamodels.readthedocs.io/en/latest/Device/DeviceModel/doc/spec/i
 
 ### SOSA
 https://www.w3.org/TR/vocab-ssn/
+
+### SensorThings_API_data_model
+
+https://en.wikipedia.org/wiki/SensorThings_API
+
 <a name="webservice"/>
 
 ## Web services
@@ -140,7 +148,7 @@ GML: https://www.w3.org/Mobile/posdep/GMLIntroduction.html
 | ---- |
 | Performance | 
 | Complexity | 
-| Ease of us | 
+| Ease of use | 
 
 ### SOAP
 
@@ -175,7 +183,6 @@ https://www.odata.org/
 ### Sensorsthings
 
 https://en.wikipedia.org/wiki/SensorThings_API
-https://en.wikipedia.org/wiki/SensorThings_API
 
 (Kind off) Restfull web service that users Odata protocol.
 It uses json to respond
@@ -198,7 +205,7 @@ Supports linked data
 | Deleting observations | 	HTTP DELETE | 	Not Supported | 
 | Linked data support | 	JSON-LD | 	Not Supported | 
 | Return only the properties selected by the client | 	$select | 	Not Supported | 
-| Return multiple O&M entities (e.g. |  FeatureOfInterest and Observation) in one request/response | 	$expand | 	Not Supporte | 
+| Return multiple O&M entities (e.g. |  FeatureOfInterest and Observation) in one request/response | 	$expand | 	Not Supported | 
 source: https://en.wikipedia.org/wiki/SensorThings_API#Comparison_between_OGC_SensorThings_API_and_OGC_Sensor_Observation_Services
 
 ### OGC Sensor Observation Service (SOS)
@@ -226,6 +233,7 @@ https://kafka.apache.org/
 https://www.tutorialspoint.com/soap/what_is_soap.htm
 https://www.guru99.com/comparison-between-web-services.html
 https://leapgraph.com/rest-api-alternatives
+
 ## Papers
 
 WS: Web Service
@@ -268,6 +276,7 @@ Outdated (2003) description of a pre rest web service that allows for geospatial
 ### GraphQL­LD: Linked Data Querying with GraphQL
 
 Method to query linked data using GrapQL by convertering the graphql query to sparql, and in turn converting the sparql response to graphql, clientside.
+
 ## Documentation
 
 ### APIAPI
