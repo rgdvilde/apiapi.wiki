@@ -2,11 +2,11 @@
  
 ![alt text](./img/Questions.png "Questions")
 
-[What are the sensors used in IOT?](#IOTsensors)
-[What model supports the variety of IOT sensors](#model)
-[How to add your sensor to the registry](#add)
-[Which web service to use](#webservice)
-[How to link APIAPI - IOT registry](#maplink)
+* [What are the sensors used in IOT?](#IOTsensors)
+* [What model supports the variety of IOT sensors](#model)
+* [How to add your sensor to the registry](#add)
+* [Which web service to use](#webservice)
+* [How to link APIAPI - IOT registry](#maplink)
 
 ## Thesis goals
 
