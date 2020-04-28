@@ -236,6 +236,8 @@ Supports linked data
 | Linked data support | 	JSON-LD | 	Not Supported | 
 | Return only the properties selected by the client | 	$select | 	Not Supported | 
 | Return multiple O&M entities (e.g. |  FeatureOfInterest and Observation) in one request/response | 	$expand | 	Not Supported | 
+
+
 source: https://en.wikipedia.org/wiki/SensorThings_API#Comparison_between_OGC_SensorThings_API_and_OGC_Sensor_Observation_Services
 
 ### OGC Sensor Observation Service (SOS)
