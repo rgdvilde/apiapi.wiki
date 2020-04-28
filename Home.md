@@ -119,16 +119,41 @@ https://data.stad.gent/explore/dataset/real-time-locaties-deelwagen-partago/tabl
 | universality |  To which extend is the model able to discribe the different kinds of iot sensors | 
 | support |  What is the support of the model | 
 
+<a name="ngsi"/>
+
 ### NGSI 
 https://fiware-datamodels.readthedocs.io/en/latest/Device/DeviceModel/doc/spec/index.html
 
+<a name="ssnsosa"/>
 
 ### SOSA
 https://www.w3.org/TR/vocab-ssn/
 
+<a name="sensorthings"/>
+
 ### SensorThings_API_data_model
 
+![alt text](./img/SensorThings_API_data_model.svg.png "SensorThings_API_data_model") 
+
 https://en.wikipedia.org/wiki/SensorThings_API
+
+<a name="saref4city"/>
+
+### ETSI SAREF
+
+![alt text](./img/smartM2M.png "SAREF4CITY") 
+
+<a name="sensorml"/>
+
+### SensorML
+
+
+https://en.wikipedia.org/wiki/SensorML
+
+
+SAREF4CITY
+
+https://ec.europa.eu/digital-single-market/en/news/etsi-releases-three-new-saref-ontology-specifications-smart-cities-industry-40-and-smart
 
 <a name="webservice"/>
 
@@ -184,13 +209,18 @@ https://www.odata.org/
 
 https://en.wikipedia.org/wiki/SensorThings_API
 
+![alt text](./img/blocks/REST.png "REST")
+![alt text](./img/blocks/MQTT.png "MQTT")
+[![alt text](./img/blocks/sensorthingsModel.png "sensorthings model")](#sensorthings)
+![alt text](./img/blocks/jsonld.png "JSON-LD")
+
+
+
 (Kind off) Restfull web service that users Odata protocol.
 It uses json to respond
 Real time sensor data can be published using the MQTT subsribtion model
 it uses a predefined data model being a model that is based on the ISO 19156 
 Supports linked data
-
-![alt text](./img/SensorThings_API_data_model.svg.png "SensorThings_API_data_model")
 
 |  | 	OGC SensorThings API | 	OGC Sensor Observation Service (SOS) | 
 | ---- | ---- | ---- |
@@ -210,11 +240,15 @@ source: https://en.wikipedia.org/wiki/SensorThings_API#Comparison_between_OGC_Se
 
 ### OGC Sensor Observation Service (SOS)
 
+![alt text](./img/blocks/SOAP.png "SOAP")
+[![alt text](./img/blocks/sensorml.png "sensorml")](#sensorml)
+![alt text](./img/blocks/XML.png "XML")
+
 https://en.wikipedia.org/wiki/Sensor_Observation_Service
 
 Older deprecated OGC sensor api standard, uses soap and xml. Does not support real time data. does not support linke data.
 
-
+### NGSI-LD API 
 
 ### others
 
@@ -233,6 +267,8 @@ https://kafka.apache.org/
 https://www.tutorialspoint.com/soap/what_is_soap.htm
 https://www.guru99.com/comparison-between-web-services.html
 https://leapgraph.com/rest-api-alternatives
+
+check dit: https://www.etsi.org/deliver/etsi_ts/118100_118199/118109/02.13.01_60/ts_118109v021301p.pdf
 
 ## Papers
 
