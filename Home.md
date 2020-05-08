@@ -9,25 +9,72 @@ Everyone has parked his car before, connected to a public wifi network or rented
 
 
 
-This work will build opon an already existing project, ApiApi. Cities produce a massive amount of data. From parking to using wifi, people constantly interact with their enviroment. However, this data is fragmentized over may different sources, which each use their own endpoints and standards. This makes using and querying this data difficult. This has not gone unnoticed, and the city of Ghent commisioned the creation of ApiApi. An Api which aims to bundle several endpoint into one. 
+This work will build upon an already existing project, ApiApi. Cities produce a massive amount of data. From parking to using Wi-Fi, people constantly interact with their environment. However, this data is fragmented over may different sources, which each use their own endpoints and standards. This makes using and querying this data difficult. This has not gone unnoticed, and the city of Ghent commissioned the creation of ApiApi. An Api which aims to bundle several endpoints into one. 
+
+![alt text](./img/ApiApigeneral.png "apiapi general")
+Visualisation of the ApiApi intent.
 
 ### Current state
 
-ApiApi is still under development. Some terms used
+ApiApi is still under development. However, the base of the project is already operational, and a live demo can be found [here](https://iot.lab9k.gent/).
 
-#### Model
+Currently ApiApi functions as follows
 
-Apiapi lets you specify models. These datamodels can (tbc)
+#### Workflow
 
-add screenshots
+![alt text](./img/ApiApiflow.png "apiapi general flow")
+The current ApiApi workflow.
 
+Firstly an admin has to create a [Collection](#apiapiCurrent_Collection). A Collection is as the word says a collection of Api's he wishes to bundle. Every collection also has one corresponding [Model](#apiapiCurrent_Model). The admin registers these Api's to a Collection by providing the endpoint URL and manually [mapping](#apiapiCurrent_Mapping) them to the Collection Model. These endpoint can then be queried by users on a single endpoint. This endpoint will respond with a datadump which contains all data of the combined endpoints. This all is handled by a [Restfull webservice](#apiapiCurrent_Documentation).
 
+<a name="apiapiCurrent_Terms"/>
 
+#### Terms and screens
+An overview of the terms and corresponding screens of the current ApiApi state
 
+<a name="apiapiCurrent_Model"/>
 
+##### Model
 
+Apiapi lets you specify models. These data models can be either defined by using a JSON formatted example or by defining each field individually. Each field can also have a tip and default value. A tip is used to describe what the field means. A model can have a name and a description.
+
+![alt text](./img/apiapi/apiapi1.png "apiapi model")
+The model creation screen.
+
+<a name="apiapiCurrent_Collection"/>
+
+##### Collection
+
+A collection 
+to a collection of API's which you want to combine into a single endpoint. An example collection could be all IOT sensors in Ghent. A collection can carry a name, a description and a Model. Note that one collection carries one model, being the model to which each API will be mapped, and the model in which the endpoint will return the data.
+
+![alt text](./img/apiapi/apiapi2.png "collection")
+The collection creation screen
+![alt text](./img/apiapi/apiapi3.png "collection2")
+The collection overview screen (with currently 1 registered API)
+
+<a name="apiapiCurrent_Mapping"/>
+
+##### Adding an API to a collection
+
+Adding an API to a collection happens by mapping the API to the collection model. The API is passed on using the endpoint URL. A base path can be set if the required data is not present in the root (for example, the endpoint returns {data: [all the data]}). Each field of the model can be mapped to either a path or a constant. When selecting path, the corresponding entity can be easily selected using the first entry of the list as an example. API's can only be added if they return their data in the JSON data format.
+
+![alt text](./img/apiapi/apiapi4.png "Adding an API")
+The api mapping and adding screen
+
+<a name="apiapiCurrent_Documentation"/>
+
+#### Documentation
+
+[ApiApi docs](#apiapidocs)
+
+## Additions of this work
+
+Building on the current ApiApi state, this project aims to provide several additions that make it more scalable and durable. The aim is to put an extra 'layer' on the current state that makes ApiApi more accesable and usable by both citizens as researchers. The additions made are based upon finding the answers on several questions.
 
 ![alt text](./img/Questions.png "Questions")
+
+Current work on these questions can be found here:
 
 * [What are the sensors used in IOT?](#IOTsensors)
 * [What model supports the variety of IOT sensors](#model)
@@ -35,9 +82,26 @@ add screenshots
 * [Which web service to use](#webservice)
 * [How to link APIAPI - IOT registry](#maplink)
 
-## Thesis goals
+From these questions, several improvements spanning the entire ApiApi workflow can be identified.
 
+![alt text](./img/improvedApiApiflow.png "improvedApiApiflow")
+The 'layer' on top proposed by this work.
 
+#### Allowing easy contribution to a Collection
+
+In the current ApiApi workflow the admin is solely responsible for collecting, adding and mapping all endpoint. External additions have to be requested by a third channel, for example email. This is a cumbersome process and limits the scalability of the project. Firstly because there is no streamlined way to propse additions, which limits participation and secondly because all work is put onto the admin, who has to process and map all requests. This work propes a streamlined interface where participants (ranging for civilians who happen to have a sensor installed, to companies who would like to add their endpoint) can register their endpoint. This interface will allow the participant himself to map their endpoint to the required specification. This reliefs the burden from the admins shoulders, and gives the participant (who has knowledge of his endpoint) to make the mapping.
+
+#### Implement a standardized specification
+
+On the durability side this project will use a standardized specification for IOT sensors. This will allow this project to be integrated into others more easily. To do this, an overview of the current state of the art sensor specifications will be provided and compared on two points, compatibily and support. Compatibility refers to the ability of the specification to represent the wide variety of iot sensors currently being used accuratly. The support criteria aims to select a specification based on which one is used and can be used by the field. Many specifications exits, but which one is the current market standard and research prefered is a key factor.
+
+![alt text](./img/specslide.png "specslide")
+An overview of the specification goal
+
+#### X based web service
+
+The project works on comparing state of the art web service architectures to implement the best fit for the ApiApi needs. Web services will be compared feature wise based on 
+To continue
 
 
 <a name="IOTsensors"/>
@@ -271,6 +335,9 @@ check dit: https://www.etsi.org/deliver/etsi_ts/118100_118199/118109/02.13.01_60
 (Placeholder for a list of relevant papers)
 
 ## Documentation
+
+
+<a name="apiapidoc"/>
 
 ### APIAPI
 
