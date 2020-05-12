@@ -11,7 +11,7 @@ Everyone has parked his car before, connected to a public wifi network or rented
 
 This work will build upon an already existing project, ApiApi. Cities produce a massive amount of data. From parking to using Wi-Fi, people constantly interact with their environment. However, this data is fragmented over may different sources, which each use their own endpoints and standards. This makes using and querying this data difficult. This has not gone unnoticed, and the city of Ghent commissioned the creation of ApiApi. An Api which aims to bundle several endpoints into one. 
 
-![alt text](./img/ApiApigeneral.png "apiapi general")
+![alt text](../images/thesis/ApiApigeneral.png "apiapi general")
 Visualisation of the ApiApi intent.
 
 ### Current state
@@ -22,7 +22,7 @@ Currently ApiApi functions as follows
 
 #### Workflow
 
-![alt text](./img/ApiApiflow.png "apiapi general flow")
+![alt text](../images/thesis/ApiApiflow.png "apiapi general flow")
 The current ApiApi workflow.
 
 Firstly an admin has to create a [Collection](#apiapiCurrent_Collection). A Collection is as the word says a collection of Api's he wishes to bundle. Every collection also has one corresponding [Model](#apiapiCurrent_Model). The admin registers these Api's to a Collection by providing the endpoint URL and manually [mapping](#apiapiCurrent_Mapping) them to the Collection Model. These endpoint can then be queried by users on a single endpoint. This endpoint will respond with a datadump which contains all data of the combined endpoints. This all is handled by a [Restfull webservice](#apiapiCurrent_Documentation).
@@ -38,7 +38,7 @@ An overview of the terms and corresponding screens of the current ApiApi state
 
 Apiapi lets you specify models. These data models can be either defined by using a JSON formatted example or by defining each field individually. Each field can also have a tip and default value. A tip is used to describe what the field means. A model can have a name and a description.
 
-![alt text](./img/apiapi/apiapi1.png "apiapi model")
+![alt text](../images/thesis/apiapi/apiapi1.png "apiapi model")
 The model creation screen.
 
 <a name="apiapiCurrent_Collection"/>
@@ -48,9 +48,9 @@ The model creation screen.
 A collection 
 to a collection of API's which you want to combine into a single endpoint. An example collection could be all IOT sensors in Ghent. A collection can carry a name, a description and a Model. Note that one collection carries one model, being the model to which each API will be mapped, and the model in which the endpoint will return the data.
 
-![alt text](./img/apiapi/apiapi2.png "collection")
+![alt text](../images/thesis/apiapi/apiapi2.png "collection")
 The collection creation screen
-![alt text](./img/apiapi/apiapi3.png "collection2")
+![alt text](../images/thesis/apiapi/apiapi3.png "collection2")
 The collection overview screen (with currently 1 registered API)
 
 <a name="apiapiCurrent_Mapping"/>
@@ -59,7 +59,7 @@ The collection overview screen (with currently 1 registered API)
 
 Adding an API to a collection happens by mapping the API to the collection model. The API is passed on using the endpoint URL. A base path can be set if the required data is not present in the root (for example, the endpoint returns {data: [all the data]}). Each field of the model can be mapped to either a path or a constant. When selecting path, the corresponding entity can be easily selected using the first entry of the list as an example. API's can only be added if they return their data in the JSON data format.
 
-![alt text](./img/apiapi/apiapi4.png "Adding an API")
+![alt text](../images/thesis/apiapi/apiapi4.png "Adding an API")
 The api mapping and adding screen
 
 <a name="apiapiCurrent_Documentation"/>
@@ -72,7 +72,7 @@ The api mapping and adding screen
 
 Building on the current ApiApi state, this project aims to provide several additions that make it more scalable and durable. The aim is to put an extra 'layer' on the current state that makes ApiApi more accesable and usable by both citizens as researchers. The additions made are based upon finding the answers on several questions.
 
-![alt text](./img/Questions.png "Questions")
+![alt text](../images/thesis/Questions.png "Questions")
 
 Current work on these questions can be found here:
 
@@ -84,7 +84,7 @@ Current work on these questions can be found here:
 
 From these questions, several improvements spanning the entire ApiApi workflow can be identified.
 
-![alt text](./img/improvedApiApiflow.png "improvedApiApiflow")
+![alt text](../images/thesis/improvedApiApiflow.png "improvedApiApiflow")
 The 'layer' on top proposed by this work.
 
 #### Allowing easy contribution to a Collection
@@ -95,14 +95,34 @@ In the current ApiApi workflow the admin is solely responsible for collecting, a
 
 On the durability side this project will use a standardized specification for IOT sensors. This will allow this project to be integrated into others more easily. To do this, an overview of the current state of the art sensor specifications will be provided and compared on two points, compatibily and support. Compatibility refers to the ability of the specification to represent the wide variety of iot sensors currently being used accuratly. The support criteria aims to select a specification based on which one is used and can be used by the field. Many specifications exits, but which one is the current market standard and research prefered is a key factor.
 
-![alt text](./img/specslide.png "specslide")
+![alt text](../images/thesis/specslide.png "specslide")
 An overview of the specification goal
 
 #### X based web service
 
-The project works on comparing state of the art web service architectures to implement the best fit for the ApiApi needs. Web services will be compared feature wise based on 
-To continue
+The project will work on a state of the art overview of web services in the context of an IOT sensor registry. Different approaches will be looked at and compared based on features, complexity and ease of use. One of these will be implemented in ApiApi.
 
+#### Advanced querying
+
+In the current ApiApi base users can only query for data dumps. The project will improve the querying capabilities by allowing for queries based on charecteristics. For example location or type of sensor. 
+
+## Proof of concept
+
+The project will provide a  proof of concept to visualise the capabilities of the improved ApiApi. This proof of conept exists of several steps.
+
+![alt text](../images/thesis/improvedApiApiflowwpoc.png "apiapi poc")
+
+### ApiApi server
+
+An ApiApi server will be created and populated with a openly available data sources. These sources will be sampled from a variety of differnt IOT sensors. The server will support all improved feature: user addition, standarized mapping and advanced querying.
+
+### User sensor
+
+I will connect my own sensor to the above mentioned ApiApi server to demonstrate civil participation. This sensor will be a simple (propabily raspberry pi based) system.
+
+### IOT registry
+
+As visualisation of the ApiApi server i will set up an IOT registry which displays the sensors on a map. This will be an IOT registry based the lab9k implementation: https://github.com/lab9k/Internet-of-Things-Registry
 
 <a name="IOTsensors"/>
 
@@ -179,7 +199,19 @@ https://data.stad.gent/explore/dataset/real-time-locaties-deelwagen-partago/tabl
 
 <a name="ngsi"/>
 
-### NGSI 
+### Simple NGSI model
+
+
+The simple NGSI data model used for the Orion context broker uses three elements: Entities, Attributes and Metadata. Entities can have multiple Attributes, and Attributes can have multiples Metadata. An example of an Entity is a bike stall, room or parking spot. An example of an Attribute is the amount of bikes left, the temperature or the air pressure. Metadata can be the accuracy or timestamp.
+All entities must have an id, and may have a type. Entities are uniquely identified by the combinations of id and type.
+All attributes must have a name, type and value ([type?](https://stackoverflow.com/questions/48670901/primitive-types-supported-by-fiware-orion-context-broker)).
+All metadata must have a name, type and value.
+
+![alt text](../images/thesis/Ngsi-data-model.png "NGSI_API_data_model") 
+
+### NGSI
+
+
 https://fiware-datamodels.readthedocs.io/en/latest/Device/DeviceModel/doc/spec/index.html
 
 <a name="ssnsosa"/>
@@ -191,7 +223,7 @@ https://www.w3.org/TR/vocab-ssn/
 
 ### SensorThings_API_data_model
 
-![alt text](./img/SensorThings_API_data_model.svg.png "SensorThings_API_data_model") 
+![alt text](../images/thesis/SensorThings_API_data_model.svg.png "SensorThings_API_data_model") 
 
 https://en.wikipedia.org/wiki/SensorThings_API
 
@@ -199,7 +231,7 @@ https://en.wikipedia.org/wiki/SensorThings_API
 
 ### ETSI SAREF
 
-![alt text](./img/smartM2M.png "SAREF4CITY") 
+![alt text](../images/thesis/smartM2M.png "SAREF4CITY") 
 
 <a name="sensorml"/>
 
@@ -233,8 +265,24 @@ GML: https://www.w3.org/Mobile/posdep/GMLIntroduction.html
 | Complexity | 
 | Ease of use | 
 
-### SOAP
+|  | OGC SensorThings API | OGC Sensor Observation Service (SOS) | FIWARENGSIAPIV2 | 
+| ---- | ---- | ---- | ---- |
+| Encoding | JSON | XML | JSON | 
+| Architecture Style | Resource Oriented Architecture | Service Oriented Architecture |  | 
+| Binding | REST | SOAP | REST | 
+| Inserting new sensors or observations | HTTP POST (e.g. CRUD) | using SOS specific interfaces e.g. RegisterSensor() InsertObservation() |  HTTP POST | 
+| Deleting existing sensors | HTTP DELETE | using SOS specific interfaces i.e. DeleteSensor() |  HTTP DELETE | 
+| Pagination | $top $skip $nextLink | Not Supported | limit offset count | 
+| Pub/Sub Support | MQTT and SensorThings MQTT Extension | Not Supported | HTTP subscription and accumulator service | 
+| Updating properties of existing sensors or observations | HTTP PATCH and JSON PATCH | Not Supported | HTTP PATCH and HTTP PUT | 
+| Deleting observations | HTTP DELETE | Not Supported | HTTP DELETE | 
+| Linked data support | JSON-LD | Not Supported | JSON-LD in the Orion-LD extension | 
+| Return only the properties selected by the client | $select | Not Supported | attrs | 
+| Return multiple O&M entities (e.g. FeatureOfInterest and Observation) in one request/response | $expand | Not Supported |  | 
+| Security |  |  | HTTPS and acces control via PEP Proxy GE | 
+| Conditional Querying |  |  | yes | 
 
+### SOAP
 
 'Other frameworks including CORBA, DCOM, and Java RMI provide similar functionality to SOAP, but SOAP messages are written entirely in XML and are therefore uniquely platform- and language-independent.'
 https://www.tutorialspoint.com/soap/what_is_soap.htm
@@ -267,10 +315,10 @@ https://www.odata.org/
 
 https://en.wikipedia.org/wiki/SensorThings_API
 
-![alt text](./img/blocks/REST.png "REST")
-![alt text](./img/blocks/MQTT.png "MQTT")
-[![alt text](./img/blocks/sensorthingsModel.png "sensorthings model")](#sensorthings)
-![alt text](./img/blocks/jsonld.png "JSON-LD")
+![alt text](../images/thesis/blocks/REST.png "REST")
+![alt text](../images/thesis/blocks/MQTT.png "MQTT")
+[![alt text](../images/thesis/blocks/sensorthingsModel.png "sensorthings model")](#sensorthings)
+![alt text](../images/thesis/blocks/jsonld.png "JSON-LD")
 
 
 
@@ -280,35 +328,92 @@ Real time sensor data can be published using the MQTT subsribtion model
 it uses a predefined data model being a model that is based on the ISO 19156 
 Supports linked data
 
-|  | 	OGC SensorThings API | 	OGC Sensor Observation Service (SOS) | 
-| ---- | ---- | ---- |
-| Encoding | 	JSON | 	XML | 
-| Architecture Style | 	Resource Oriented Architecture | 	Service Oriented Architecture | 
-| Binding | 	REST | 	SOAP | 
-| Inserting new sensors or observations | 	HTTP POST (e.g. CRUD) | 	using SOS specific interfaces |  e.g. RegisterSensor() InsertObservation() | 
-| Deleting existing sensors | 	HTTP DELETE | 	using SOS specific interfaces |  i.e. |  DeleteSensor() | 
-| Pagination | 	$top $skip $nextLink | 	Not Supported | 
-| Pub/Sub Support | 	MQTT and SensorThings MQTT Extension | 	Not Supported | 
-| Updating properties of existing sensors or observations | 	HTTP PATCH and JSON PATCH | 	Not Supported | 
-| Deleting observations | 	HTTP DELETE | 	Not Supported | 
-| Linked data support | 	JSON-LD | 	Not Supported | 
-| Return only the properties selected by the client | 	$select | 	Not Supported | 
-| Return multiple O&M entities (e.g. |  FeatureOfInterest and Observation) in one request/response | 	$expand | 	Not Supported | 
-
-
 source: https://en.wikipedia.org/wiki/SensorThings_API#Comparison_between_OGC_SensorThings_API_and_OGC_Sensor_Observation_Services
 
 ### OGC Sensor Observation Service (SOS)
 
-![alt text](./img/blocks/SOAP.png "SOAP")
-[![alt text](./img/blocks/sensorml.png "sensorml")](#sensorml)
-![alt text](./img/blocks/XML.png "XML")
+![alt text](../images/thesis/blocks/SOAP.png "SOAP")
+[![alt text](../images/thesis/blocks/sensorml.png "sensorml")](#sensorml)
+![alt text](../images/thesis/blocks/XML.png "XML")
 
 https://en.wikipedia.org/wiki/Sensor_Observation_Service
 
 Older deprecated OGC sensor api standard, uses soap and xml. Does not support real time data. does not support linke data.
 
-### NGSI-LD API 
+### NGSI-LD API
+
+### FIWARE NGSI APIV2
+
+![alt text](../images/thesis/blocks/REST.png "REST")
+![alt text](../images/thesis/blocks/NGSIModel.png "NGSI")
+![alt text](../images/thesis/blocks/jsonld.png "JSON-LD")
+
+Orion context broker is a C++ implementation of the NGSIv2 REST API. It manages an the entire context lifecycle: Registration, updates, subscription and queries.
+
+#### Data model
+
+The Orion context broker uses the simple [NGSI data model](#simple-ngsi-model)
+
+#### Registration and upates
+
+Regisration of entities is done by HTTP POST request to `v2/entities` with as payload the new entity with any number of attributes.
+
+Notes:
+
+* No type checking is done on the value.
+
+An example payload to `v2/entities`
+
+```JSON
+{
+  "id": "Room1",
+  "type": "Room",
+  "temperature": {
+    "value": 23,
+    "type": "Float"
+  },
+  "pressure": {
+    "value": 720,
+    "type": "Integer"
+  }
+} 
+```
+
+Entity attributes can be updated by HTTP PATCH request to `/v2/entities/{id}/attrs` with as payload the updated attributes. Single attributes can be updated by HTTP PUT request to `/v2/entities/{id}/attrs/{attrName}`.  
+
+Notes:
+* Metadata cant be updated independently of the attribute. Metadata has to be created together with attribute creation and metadata can only be deleted in bulk by updating the attribute metadata to `{}`
+
+An example payload to `/v2/entities/{id}/attrs`
+
+```JSON
+{
+  "temperature": {
+    "value": 26.5,
+    "type": "Float"
+  },
+  "pressure": {
+    "value": 763,
+    "type": "Float"
+  }
+}
+```
+
+#### Querying
+
+Querying can be done by HTTP GET request `/v2/entities/{id}`. Filtering can be done by type (type parameter), id (idPattern parameter, which takes a regular expression) or attributes (q parameter). The attribute filter is described by [Simple Query Language](http://telefonicaid.github.io/fiware-orion/api/v2/stable) (specification -> Simple Query Langauge). This allows for value filtering (f.e. bike stalls with less than 5 free spaces) or geospatial filtering (all bike stalls in a 5 km radius)
+
+Pagination is available for Queries to listing operations. Pagination is controlled by 3 URI parameters: limit, offset and options=count. Limit represents the maximum amount of returned entities, offset the number of elements to skip (counting from 0). Options=count enables the addition of a `Fiware-Total-Count` header which give the total amount of entities.
+
+#### 
+
+#### Sources
+
+https://fiware-orion.readthedocs.io/en/master/index.html
+http://telefonicaid.github.io/fiware-orion/api/v2/stable/
+https://github.com/FIWARE/context.Orion-LD
+
+
 
 ### others
 
@@ -351,7 +456,7 @@ github: https://github.com/lab9k/Internet-of-Things-Registry
 
 To run, use following environment variables (in a .env file in the root dir)
 
-```
+```JSON
 LANGUAGES=da,en,nl
 
 DEFAULT_LOCALE=nl
@@ -411,7 +516,7 @@ NODE_ENV=production
 Datapoints should be formatted in an json array.
 This is an example of a working datapoint:
 
-```json
+```JSON
   {
     "id": "12117",
     "reference": "Nieuwpoort 31",
