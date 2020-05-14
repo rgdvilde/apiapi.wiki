@@ -330,6 +330,24 @@ https://en.wikipedia.org/wiki/SensorThings_API
 [![alt text](./img/blocks/sensorthingsModel.png "sensorthings model")](#sensorthings)
 ![alt text](./img/blocks/jsonld.png "JSON-LD")
 
+SensorThings API is an OGC (Open Geospatial Consortium) approved standard for an IOT API. It defines among others a data model and a REST/MQQT specification. Several implementations of this standard are under development.
+
+
+* [FROST](https://github.com/FraunhoferIOSB/FROST-Server)
+
+FROST (FRaunhofer Opensource SensorThings-Server) is an open source implementation of the first part of the SensorThings API written in Java. There is a working version available. It is being actively developed by Fraunhofer. 
+
+* [GOST](https://github.com/gost/server)
+
+GOST is a framework which implements the sensing part of the SensorThings API (Parts 2 and 3 are still under development, although the latest blogpost on the project is from Februari 2018). GOST is written in the GO programming language and developed by Geodan. It uses a PostgreSQL database.
+
+*  [Whiskers](https://github.com/bmule/whiskers)
+
+Whiskers is a framwork consisting of a Javascript client and a light weight server for IOT devices. Is it created by SensorUp and the GeoSensorWeb Lab, which also propsed the SensorThings API specification. At the moment the project is still under early development and there is no IOT device server
+
+* [Mozilla STA](https://github.com/mozilla-sensorweb/sensorthings)
+
+Mozilla STA is a Node impelementation of the SensorThings API developped by Mozilla. It uses PostgreSQL as database. It is no longer being actively developed and is replaced by Mozilla WOT? 
 
 
 (Kind off) Restfull web service that users Odata protocol.
@@ -338,7 +356,16 @@ Real time sensor data can be published using the MQTT subsribtion model
 it uses a predefined data model being a model that is based on the ISO 19156 
 Supports linked data
 
-source: https://en.wikipedia.org/wiki/SensorThings_API#Comparison_between_OGC_SensorThings_API_and_OGC_Sensor_Observation_Services
+
+#### Additional tools
+
+##### [sensorthings-hcdt](http://sdk.sensorup.com/sensorthings-hcdt/examples/)
+
+SensorThings Highchart and DataTable (HcDT) is a tool to easily visualize data from a SensorThings API written in Javascript
+
+#### Sources
+
+source: https://en.wikipedia.org/wiki/SensorThings_API#Comparison_between_OGC_SensorThings_API_and_OGC_Sensor_Observation_Servicesa 
 
 ### OGC Sensor Observation Service (SOS)
 
@@ -440,6 +467,12 @@ https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
 * http://telefonicaid.github.io/fiware-orion/api/v2/stable/
 * https://github.com/FIWARE/context.Orion-LD
 
+
+
+### Mozilla Web Thing API
+
+
+https://iot.mozilla.org/wot/
 
 
 ### others
