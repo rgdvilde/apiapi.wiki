@@ -245,6 +245,12 @@ https://en.wikipedia.org/wiki/SensorML
 
 https://ec.europa.eu/digital-single-market/en/news/etsi-releases-three-new-saref-ontology-specifications-smart-cities-industry-40-and-smart
 
+### Web of Things WoT
+
+https://www.w3.org/TR/wot-thing-description/
+
+![alt text](./img/wotscheme.png "Web of Things scheme") 
+
 ### Input validation
 
 One way to detect invalid sensor addition requests is to validate the format of the input.
@@ -470,6 +476,11 @@ https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
 
 
 ### Mozilla Web Thing API
+
+![alt text](./img/blocks/REST.png "REST")
+![alt text](./img/blocks/Websocket.png "Websocket")
+[![alt text](./img/blocks/WoTModel.png "Web of Things model")](#web-of-things-wot)
+![alt text](./img/blocks/jsonld.png "JSON-LD")
 
 
 https://iot.mozilla.org/wot/
