@@ -11,7 +11,7 @@ Everyone has parked his car before, connected to a public wifi network or rented
 
 This work will build upon an already existing project, ApiApi. Cities produce a massive amount of data. From parking to using Wi-Fi, people constantly interact with their environment. However, this data is fragmented over may different sources, which each use their own endpoints and standards. This makes using and querying this data difficult. This has not gone unnoticed, and the city of Ghent commissioned the creation of ApiApi. An Api which aims to bundle several endpoints into one. 
 
-![alt text](../images/thesis/ApiApigeneral.png "apiapi general")
+![alt text](./img/ApiApigeneral.png "apiapi general")
 Visualisation of the ApiApi intent.
 
 ### Current state
@@ -22,7 +22,7 @@ Currently ApiApi functions as follows
 
 #### Workflow
 
-![alt text](../images/thesis/ApiApiflow.png "apiapi general flow")
+![alt text](./img/ApiApiflow.png "apiapi general flow")
 The current ApiApi workflow.
 
 Firstly an admin has to create a [Collection](#apiapiCurrent_Collection). A Collection is as the word says a collection of Api's he wishes to bundle. Every collection also has one corresponding [Model](#apiapiCurrent_Model). The admin registers these Api's to a Collection by providing the endpoint URL and manually [mapping](#apiapiCurrent_Mapping) them to the Collection Model. These endpoint can then be queried by users on a single endpoint. This endpoint will respond with a datadump which contains all data of the combined endpoints. This all is handled by a [Restfull webservice](#apiapiCurrent_Documentation).
@@ -38,7 +38,7 @@ An overview of the terms and corresponding screens of the current ApiApi state
 
 Apiapi lets you specify models. These data models can be either defined by using a JSON formatted example or by defining each field individually. Each field can also have a tip and default value. A tip is used to describe what the field means. A model can have a name and a description.
 
-![alt text](../images/thesis/apiapi/apiapi1.png "apiapi model")
+![alt text](./img/apiapi/apiapi1.png "apiapi model")
 The model creation screen.
 
 <a name="apiapiCurrent_Collection"/>
@@ -48,9 +48,9 @@ The model creation screen.
 A collection 
 to a collection of API's which you want to combine into a single endpoint. An example collection could be all IOT sensors in Ghent. A collection can carry a name, a description and a Model. Note that one collection carries one model, being the model to which each API will be mapped, and the model in which the endpoint will return the data.
 
-![alt text](../images/thesis/apiapi/apiapi2.png "collection")
+![alt text](./img/apiapi/apiapi2.png "collection")
 The collection creation screen
-![alt text](../images/thesis/apiapi/apiapi3.png "collection2")
+![alt text](./img/apiapi/apiapi3.png "collection2")
 The collection overview screen (with currently 1 registered API)
 
 <a name="apiapiCurrent_Mapping"/>
@@ -59,7 +59,7 @@ The collection overview screen (with currently 1 registered API)
 
 Adding an API to a collection happens by mapping the API to the collection model. The API is passed on using the endpoint URL. A base path can be set if the required data is not present in the root (for example, the endpoint returns {data: [all the data]}). Each field of the model can be mapped to either a path or a constant. When selecting path, the corresponding entity can be easily selected using the first entry of the list as an example. API's can only be added if they return their data in the JSON data format.
 
-![alt text](../images/thesis/apiapi/apiapi4.png "Adding an API")
+![alt text](./img/apiapi/apiapi4.png "Adding an API")
 The api mapping and adding screen
 
 <a name="apiapiCurrent_Documentation"/>
@@ -72,7 +72,7 @@ The api mapping and adding screen
 
 Building on the current ApiApi state, this project aims to provide several additions that make it more scalable and durable. The aim is to put an extra 'layer' on the current state that makes ApiApi more accesable and usable by both citizens as researchers. The additions made are based upon finding the answers on several questions.
 
-![alt text](../images/thesis/Questions.png "Questions")
+![alt text](./img/Questions.png "Questions")
 
 Current work on these questions can be found here:
 
@@ -84,7 +84,7 @@ Current work on these questions can be found here:
 
 From these questions, several improvements spanning the entire ApiApi workflow can be identified.
 
-![alt text](../images/thesis/improvedApiApiflow.png "improvedApiApiflow")
+![alt text](./img/improvedApiApiflow.png "improvedApiApiflow")
 The 'layer' on top proposed by this work.
 
 #### Allowing easy contribution to a Collection
@@ -95,7 +95,7 @@ In the current ApiApi workflow the admin is solely responsible for collecting, a
 
 On the durability side this project will use a standardized specification for IOT sensors. This will allow this project to be integrated into others more easily. To do this, an overview of the current state of the art sensor specifications will be provided and compared on two points, compatibily and support. Compatibility refers to the ability of the specification to represent the wide variety of iot sensors currently being used accuratly. The support criteria aims to select a specification based on which one is used and can be used by the field. Many specifications exits, but which one is the current market standard and research prefered is a key factor.
 
-![alt text](../images/thesis/specslide.png "specslide")
+![alt text](./img/specslide.png "specslide")
 An overview of the specification goal
 
 #### X based web service
@@ -110,7 +110,7 @@ In the current ApiApi base users can only query for data dumps. The project will
 
 The project will provide a  proof of concept to visualise the capabilities of the improved ApiApi. This proof of conept exists of several steps.
 
-![alt text](../images/thesis/improvedApiApiflowwpoc.png "apiapi poc")
+![alt text](./img/improvedApiApiflowwpoc.png "apiapi poc")
 
 ### ApiApi server
 
@@ -207,7 +207,7 @@ All entities must have an id, and may have a type. Entities are uniquely identif
 All attributes must have a name, type and value ([type?](https://stackoverflow.com/questions/48670901/primitive-types-supported-by-fiware-orion-context-broker)).
 All metadata must have a name, type and value.
 
-![alt text](../images/thesis/Ngsi-data-model.png "NGSI_API_data_model") 
+![alt text](./img/Ngsi-data-model.png "NGSI_API_data_model") 
 
 ### NGSI
 
@@ -223,7 +223,7 @@ https://www.w3.org/TR/vocab-ssn/
 
 ### SensorThings_API_data_model
 
-![alt text](../images/thesis/SensorThings_API_data_model.svg.png "SensorThings_API_data_model") 
+![alt text](./img/SensorThings_API_data_model.svg.png "SensorThings_API_data_model") 
 
 https://en.wikipedia.org/wiki/SensorThings_API
 
@@ -231,7 +231,7 @@ https://en.wikipedia.org/wiki/SensorThings_API
 
 ### ETSI SAREF
 
-![alt text](../images/thesis/smartM2M.png "SAREF4CITY") 
+![alt text](./img/smartM2M.png "SAREF4CITY") 
 
 <a name="sensorml"/>
 
@@ -241,9 +241,19 @@ https://en.wikipedia.org/wiki/SensorThings_API
 https://en.wikipedia.org/wiki/SensorML
 
 
-SAREF4CITY
+### SAREF4CITY
 
 https://ec.europa.eu/digital-single-market/en/news/etsi-releases-three-new-saref-ontology-specifications-smart-cities-industry-40-and-smart
+
+### Input validation
+
+One way to detect invalid sensor addition requests is to validate the format of the input.
+
+#### SHACL
+
+SHACL (Shapes Constraint Language) is a language for validating RDF graphs against a set of constraints. SHACL uses a concept of 'shape graphs' which it compares to the data (represented in a 'data graph').
+
+https://www.w3.org/TR/shacl/
 
 <a name="webservice"/>
 
@@ -315,10 +325,10 @@ https://www.odata.org/
 
 https://en.wikipedia.org/wiki/SensorThings_API
 
-![alt text](../images/thesis/blocks/REST.png "REST")
-![alt text](../images/thesis/blocks/MQTT.png "MQTT")
-[![alt text](../images/thesis/blocks/sensorthingsModel.png "sensorthings model")](#sensorthings)
-![alt text](../images/thesis/blocks/jsonld.png "JSON-LD")
+![alt text](./img/blocks/REST.png "REST")
+![alt text](./img/blocks/MQTT.png "MQTT")
+[![alt text](./img/blocks/sensorthingsModel.png "sensorthings model")](#sensorthings)
+![alt text](./img/blocks/jsonld.png "JSON-LD")
 
 
 
@@ -332,9 +342,9 @@ source: https://en.wikipedia.org/wiki/SensorThings_API#Comparison_between_OGC_Se
 
 ### OGC Sensor Observation Service (SOS)
 
-![alt text](../images/thesis/blocks/SOAP.png "SOAP")
-[![alt text](../images/thesis/blocks/sensorml.png "sensorml")](#sensorml)
-![alt text](../images/thesis/blocks/XML.png "XML")
+![alt text](./img/blocks/SOAP.png "SOAP")
+[![alt text](./img/blocks/sensorml.png "sensorml")](#sensorml)
+![alt text](./img/blocks/XML.png "XML")
 
 https://en.wikipedia.org/wiki/Sensor_Observation_Service
 
@@ -344,9 +354,9 @@ Older deprecated OGC sensor api standard, uses soap and xml. Does not support re
 
 ### FIWARE NGSI APIV2
 
-![alt text](../images/thesis/blocks/REST.png "REST")
-![alt text](../images/thesis/blocks/NGSIModel.png "NGSI")
-![alt text](../images/thesis/blocks/jsonld.png "JSON-LD")
+![alt text](./img/blocks/REST.png "REST")
+![alt text](./img/blocks/NGSIModel.png "NGSI")
+![alt text](./img/blocks/jsonld.png "JSON-LD")
 
 Orion context broker is a C++ implementation of the NGSIv2 REST API. It manages an the entire context lifecycle: Registration, updates, subscription and queries.
 
@@ -405,13 +415,30 @@ Querying can be done by HTTP GET request `/v2/entities/{id}`. Filtering can be d
 
 Pagination is available for Queries to listing operations. Pagination is controlled by 3 URI parameters: limit, offset and options=count. Limit represents the maximum amount of returned entities, offset the number of elements to skip (counting from 0). Options=count enables the addition of a `Fiware-Total-Count` header which give the total amount of entities.
 
-#### 
+#### Linked data
+
+The LD variant of the Orion context broker is (surprisingly) Orion-LD. Orion-LD is an expansion of the standard Orion context broker so it inherits all the functionality of the standard broker, but adds support for linked data. The data is handled in JSON-LD format. 
+
+Orion-LD uses a default context. This context can be found [here]( https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld). The default context is unoverwritable, and will always be handled last (meaning there is no way to redefine core context terms, and trying to overwrite them with custom context wont work)
+
+Data is stored fully expanded, and thus queries are internally expanded, matched and compacted again for the response.
+
+It is possible to query the data as regular json. To do this, simply add `application/json` to the accepted response. `application/ld+json` is the default.
+
+Some more anomalities are:
+
+* As stated in the docs *NGSI-LD is not 100% JSON-LD*. It differs in that it does not return all context, only the custom context. The NGSI core context is excluded in responses.
+
+* Unlike its non linked data counterpart, `GET /ngsi-ld/v1/entities` requests without restrictions are not allowed. Meaning you cannot just get all the entities. A restriction like `?type`, `?id` or similar has to be added
+
+https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+
 
 #### Sources
 
-https://fiware-orion.readthedocs.io/en/master/index.html
-http://telefonicaid.github.io/fiware-orion/api/v2/stable/
-https://github.com/FIWARE/context.Orion-LD
+* https://fiware-orion.readthedocs.io/en/master/index.html
+* http://telefonicaid.github.io/fiware-orion/api/v2/stable/
+* https://github.com/FIWARE/context.Orion-LD
 
 
 
@@ -435,12 +462,12 @@ https://leapgraph.com/rest-api-alternatives
 
 check dit: https://www.etsi.org/deliver/etsi_ts/118100_118199/118109/02.13.01_60/ts_118109v021301p.pdf
 
+
 ## Papers
 
 (Placeholder for a list of relevant papers)
 
 ## Documentation
-
 
 <a name="apiapidoc"/>
 
