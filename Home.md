@@ -1,6 +1,14 @@
 # Adapting an open source api collection framework to support durable addition and publication of IoT sensor data using state of the art standards.
- 
+
 Everyone has parked his car before, connected to a public wifi network or rented a bike from a bike sharing stall. Besides giving you a bike, parkingspot or wifi acces these services do something else, produce data. This data however is distributed and not compatible. Everyone hosts his own endpoint and uses his own standards. This work will focus on creating a durable and scalable framework to combine these endpoints and present a uniform and standardised interface to query this data.
+
+## Table of Contents
+
+* [Introduction](#introduction)
+* [IOT sensors](#what-are-the-sensors-used-in-iot)
+* [Sensor Descriptions](#sensor-description)
+* [Web services](#web-services)
+* [Documentation](#documentation)
 
 ## Introduction
 
@@ -251,6 +259,10 @@ https://www.w3.org/TR/wot-thing-description/
 
 ![alt text](./img/wotscheme.png "Web of Things scheme") 
 
+### Applicatieprofiel 
+
+Geen voor sensoren beschikbaar
+
 ### Input validation
 
 One way to detect invalid sensor addition requests is to validate the format of the input.
@@ -280,23 +292,6 @@ GML: https://www.w3.org/Mobile/posdep/GMLIntroduction.html
 | Performance | 
 | Complexity | 
 | Ease of use | 
-
-|  | OGC SensorThings API | OGC Sensor Observation Service (SOS) | FIWARENGSIAPIV2 | 
-| ---- | ---- | ---- | ---- |
-| Encoding | JSON | XML | JSON | 
-| Architecture Style | Resource Oriented Architecture | Service Oriented Architecture |  | 
-| Binding | REST | SOAP | REST | 
-| Inserting new sensors or observations | HTTP POST (e.g. CRUD) | using SOS specific interfaces e.g. RegisterSensor() InsertObservation() |  HTTP POST | 
-| Deleting existing sensors | HTTP DELETE | using SOS specific interfaces i.e. DeleteSensor() |  HTTP DELETE | 
-| Pagination | $top $skip $nextLink | Not Supported | limit offset count | 
-| Pub/Sub Support | MQTT and SensorThings MQTT Extension | Not Supported | HTTP subscription and accumulator service | 
-| Updating properties of existing sensors or observations | HTTP PATCH and JSON PATCH | Not Supported | HTTP PATCH and HTTP PUT | 
-| Deleting observations | HTTP DELETE | Not Supported | HTTP DELETE | 
-| Linked data support | JSON-LD | Not Supported | JSON-LD in the Orion-LD extension | 
-| Return only the properties selected by the client | $select | Not Supported | attrs | 
-| Return multiple O&M entities (e.g. FeatureOfInterest and Observation) in one request/response | $expand | Not Supported |  | 
-| Security |  |  | HTTPS and acces control via PEP Proxy GE | 
-| Conditional Querying |  |  | yes | 
 
 ### SOAP
 
@@ -337,11 +332,69 @@ https://en.wikipedia.org/wiki/SensorThings_API
 ![alt text](./img/blocks/jsonld.png "JSON-LD")
 
 SensorThings API is an OGC (Open Geospatial Consortium) approved standard for an IOT API. It defines among others a data model and a REST/MQQT specification. Several implementations of this standard are under development.
+The SensorThings API description is split up into 2 parts, sensing and tasking core. The sensing defines API interactions for sensors and their observations, while the tasking core part works around sensor actions. Since sensor actions are not relevant for this subject, only the sensing core will be described.
 
+#### REST
+
+##### Creating and updating
+
+Entity creating can be done by HTTP POST request to the collection URL. The entity is represented in the body usign JSON format, so the content-type should  be set to application/json. An entity can be of one of many types as represented in the data model. Some of those entities have additional contraints when creating.
+
+| Create a Datastream entity | SHALL link to a Thing entity. SHALL link to a Sensor entity. SHALL link to an ObservedProperty entity. | 
+| ---- | ---- |
+| Create an Observation entity | SHALL link to a Datastream entity. SHALL link to a FeatureOfInterest entity. If no link specified the service SHALL create a FeatureOfInterest entity from the content of the Location entities. | 
+[source](http://docs.opengeospatial.org/is/15-078r6/15-078r6.html#60)
+
+An example entity payload is: [source](http://docs.opengeospatial.org/is/15-078r6/15-078r6.html#60)
+
+```JSON
+  {
+     "name":
+  "thermostat",
+
+     "description":"This is a smart thermostat with WiFi communication capabilities."
+  }
+```
+While creating an entity, it is also possible to link existing entetities or create related entities at the same time.
+
+Updating an entity can be done using a HTTP PATCH request to the URL of the individual entity. Implementations may support PUT request or JSON PATCH, but are not required to. The body simply contains the updated attribute in json encoding.
+
+##### Querying
+
+Querying entities happens by simply sending a HTTP GET request to the correct collection. Sensorthings describes a very broad range of query options. Many of these options are adapted from Odata. Query options are:
+
+| $expand | Indicates which of the related entities to represent inline | 
+| ---- | ---- |
+| $select | Used to request only a subset of properties | 
+| $count | A boolean used to indicate if the total count of collection entities is returned | 
+| $orderby | Specify a property to order by | 
+| $skip | Skips the first x results | 
+| $top | Returns only the top x results | 
+| $filter | This is a very broad option which supports comparison |  arithmetic and grouping operations. It allows for very complex structured queries. Ranging from string comparisons to geographical intersections etc. | 
+
+
+#### MQTT
+
+Sensorthings also provides a description for an MQTT interface. Note that, since it is written as a may, implementation are not required to support this
+
+Sensorthings describes 4 MQTT subscription use cases:
+
+Receiving updates of an entity set
+Receiving updates of an entity
+Receiving updates of an entity's property
+Receiving updates of newly created entitys or updated entitys properties
+
+#### Linked data
+
+
+
+#### Implementations
 
 * [FROST](https://github.com/FraunhoferIOSB/FROST-Server)
 
 FROST (FRaunhofer Opensource SensorThings-Server) is an open source implementation of the first part of the SensorThings API written in Java. There is a working version available. It is being actively developed by Fraunhofer. 
+
+https://www.geonovum.nl/uploads/documents/SensorThingsAPI%2BFROST_v01.pdf
 
 * [GOST](https://github.com/gost/server)
 
@@ -371,7 +424,8 @@ SensorThings Highchart and DataTable (HcDT) is a tool to easily visualize data f
 
 #### Sources
 
-source: https://en.wikipedia.org/wiki/SensorThings_API#Comparison_between_OGC_SensorThings_API_and_OGC_Sensor_Observation_Servicesa 
+source: https://en.wikipedia.org/wiki/SensorThings_API#Comparison_between_OGC_SensorThings_API_and_OGC_Sensor_Observation_Servicesahttp://docs.opengeospatial.org/is/15-078r6/15-078r6.html#85
+
 
 ### OGC Sensor Observation Service (SOS)
 
@@ -397,15 +451,13 @@ Orion context broker is a C++ implementation of the NGSIv2 REST API. It manages 
 
 The Orion context broker uses the simple [NGSI data model](#simple-ngsi-model)
 
-#### Registration and upates
+#### REST
 
-Regisration of entities is done by HTTP POST request to `v2/entities` with as payload the new entity with any number of attributes.
+##### Creation and updates
 
-Notes:
+Creating entities can be done by HTTP POSt request to `v2/entities`. The entity is described using JSON format, so the content type should be set to application/json. The body contains the entity discription, which consists of an id, type and attributes. No type checking is done on the values
 
-* No type checking is done on the value.
-
-An example payload to `v2/entities`
+An example payload to `v2/entities` [source](https://fiware-orion.readthedocs.io/en/master/user/walkthrough_apiv2/index.html)
 
 ```JSON
 {
@@ -422,12 +474,9 @@ An example payload to `v2/entities`
 } 
 ```
 
-Entity attributes can be updated by HTTP PATCH request to `/v2/entities/{id}/attrs` with as payload the updated attributes. Single attributes can be updated by HTTP PUT request to `/v2/entities/{id}/attrs/{attrName}`.  
+Entity attributes can be updated by HTTP PATCH request to `/v2/entities/{id}/attrs` with as payload the updated attributes. Single attributes can be updated by HTTP PUT request to `/v2/entities/{id}/attrs/{attrName}`. Note that metadata cannot be created independently from the attribute. 
 
-Notes:
-* Metadata cant be updated independently of the attribute. Metadata has to be created together with attribute creation and metadata can only be deleted in bulk by updating the attribute metadata to `{}`
-
-An example payload to `/v2/entities/{id}/attrs`
+An example payload to `/v2/entities/{id}/attrs` [source](https://fiware-orion.readthedocs.io/en/master/user/walkthrough_apiv2/index.html)
 
 ```JSON
 {
@@ -442,7 +491,7 @@ An example payload to `/v2/entities/{id}/attrs`
 }
 ```
 
-#### Querying
+##### Querying
 
 Querying can be done by HTTP GET request `/v2/entities/{id}`. Filtering can be done by type (type parameter), id (idPattern parameter, which takes a regular expression) or attributes (q parameter). The attribute filter is described by [Simple Query Language](http://telefonicaid.github.io/fiware-orion/api/v2/stable) (specification -> Simple Query Langauge). This allows for value filtering (f.e. bike stalls with less than 5 free spaces) or geospatial filtering (all bike stalls in a 5 km radius)
 
@@ -450,7 +499,7 @@ Pagination is available for Queries to listing operations. Pagination is control
 
 #### Linked data
 
-The LD variant of the Orion context broker is (surprisingly) Orion-LD. Orion-LD is an expansion of the standard Orion context broker so it inherits all the functionality of the standard broker, but adds support for linked data. The data is handled in JSON-LD format. 
+The LD variant of the Orion context broker is Orion-LD. Orion-LD is an expansion of the standard Orion context broker so it inherits all the functionality of the standard broker, but adds support for linked data. The data is handled in JSON-LD format. 
 
 Orion-LD uses a default context. This context can be found [here]( https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld). The default context is unoverwritable, and will always be handled last (meaning there is no way to redefine core context terms, and trying to overwrite them with custom context wont work)
 
@@ -466,12 +515,18 @@ Some more anomalities are:
 
 https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
 
+#### Implementation
+
+Together with the specification, FIWARE created the [Orion context broker](https://github.com/telefonicaid/fiware-orion). The Orion context broker is written in C++ and uses MongoDB for data storage. As noted before, there is also a linked data variant [Orion-LD](https://github.com/FIWARE/context.Orion-LD).
 
 #### Sources
 
 * https://fiware-orion.readthedocs.io/en/master/index.html
 * http://telefonicaid.github.io/fiware-orion/api/v2/stable/
 * https://github.com/FIWARE/context.Orion-LD
+* https://github.com/telefonicaid/fiware-orion
+* https://github.com/ScorpioBroker/ScorpioBroker
+* https://github.com/sensinov/djane/
 
 
 
@@ -482,6 +537,76 @@ https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
 [![alt text](./img/blocks/WoTModel.png "Web of Things model")](#web-of-things-wot)
 ![alt text](./img/blocks/jsonld.png "JSON-LD")
 
+#### Data model
+
+Mozilla Web Thing API
+
+#### REST
+
+##### Creation and updates
+
+There is no described API method for Thing creation. Creation can be done code wise on the server side. This does make it possible to implement is RESTful, but that is up to the user.
+There is however a documented way to set and update Thing properties. This can be done by issuing a PUT request to `http://mythingserver.com/things/pi/properties/led`. The PUT request should have a json body and corresponding application/json accept type. The body should countain the relevant properties and their values.
+
+```JSON
+{
+  "led": true
+}
+```
+A simple example PUT body taken from https://iot.mozilla.org/wot
+
+##### Querying
+
+RESTfull querying is documeted and supported on mulitple levels. All responses are given in JSON, and Accept types should be set to application/json.
+
+All information (this includes all properties, actions, events and links) can be queried by issuing a GET request to `http://mythingserver.com/things/pi`.
+Each individual piece of information can be requested by adapting the query url accordingly. For example, the temperature action can be queried individually by sending a GET request to `http://mythingserver.com/things/pi/properties/temperature` and all actions can be obtained by querying `http://mythingserver.com/things/pi/actions/`.
+A full list of queryable resources are: all things, all properties or inidividual properties, all actions or individual actions, all events or individual events, individual actionrequests. Note that the specification does not include pagination or custom queries.
+
+#### Web Socket
+
+The Mozilla Web Thing API also allows for creation of a web socket. This is usefull since it allows for efficient updates in quick succesion and for even subscriptions. Using a web socket it is also possible to get information about multiple individual properties in a single request.
+
+(setup)
+
+Communicating via the websocket happpens by using POST requests. The POST request body should have a `messagetype` and `data` field. Supported `messagetypes` are: setProperty, requestAction, addEventSubscription, propertyStatus, actionStatus, event.
+
+##### Creation and updates
+
+The `messagetype` `setProperty` is used to set the property of a Thing. The data field should contain the to set property(ies).
+The `messagetype` `requestAction` is used to request and action. The data field should hold the action.
+
+##### Querying
+
+Direct querying via websocket is not possible. Data can be retrieved from the websocket by subscribing to events. The Web Thing will then send a status message when there is a chance. `propertyStatus` `actionStatus` `event` are `messagetypes` for Web Thing to client communication. Subscribing to an event can be done with the `addEventSubscription` `messagetype`. The data field is used to specify the event to subscribe to.
+
+#### Linked Data
+
+Linked data is supported since the used Mozilla WebThing data model is defined using Json-LD. Since there is no standarized API documented way of creating Things, the method for using linked data depends on the implementation.
+
+#### Implementations
+
+There is a WebThing API in every major language. A list of WebThing API's:
+
+| programming language |  creator |  status |  url | 
+| ---- | ---- | ---- | ---- |
+| Node.js | Mozilla |  | https://github.com/mozilla-iot/webthing-node | 
+| Python | Mozilla |  | https://github.com/mozilla-iot/webthing-python | 
+| Java | Mozilla |  | https://github.com/mozilla-iot/webthing-java | 
+| Rust | Mozilla |  | https://github.com/mozilla-iot/webthing-rust | 
+| Arduino | Mozilla |  | https://github.com/mozilla-iot/webthing-arduino | 
+| MicroPython | Mozilla |  | https://github.com/mozilla-iot/webthing-upy | 
+| Moddable | Moddable | deprecated | https://github.com/Moddable-OpenSource/moddable/blob/public/documentation/network/webthings.md | 
+| Atmosphere IoT | Atmosphere IoT |  | https://developer.atmosphereiot.com/documents/guides/gettingstartedwebthings.html | 
+| Javascript | rzr |  | https://github.com/rzr/webthing-iotjs | 
+| C# | lillo42 |  | https://github.com/lillo42/webthing-csharp | 
+| Go | rzr |  | https://github.com/rzr/webthing-go | 
+| Go | dravenk |  | https://github.com/dravenk/webthing-go | 
+| ESP-IDF | akshayvernekar |  | https://github.com/akshayvernekar/esp-webthing | 
+| PHP | maliknaik16 |  | https://github.com/maliknaik16/webthing-php | 
+| Python | hidaris |  | https://github.com/hidaris/aiowebthing | 
+
+#### Sources
 
 https://iot.mozilla.org/wot/
 
@@ -506,6 +631,23 @@ https://leapgraph.com/rest-api-alternatives
 
 check dit: https://www.etsi.org/deliver/etsi_ts/118100_118199/118109/02.13.01_60/ts_118109v021301p.pdf
 
+|  | OGC SensorThings API | OGC Sensor Observation Service (SOS) | FIWARENGSIAPIV2 | MozillaWOT | 
+| ---- | ---- | ---- | ---- | ---- |
+| Encoding | JSON | XML | JSON | JSON | 
+| Architecture Style | Resource Oriented Architecture | Service Oriented Architecture |  |  | 
+| Binding | REST | SOAP | REST | REST | 
+| Inserting new sensors or observations | HTTP POST (e.g. CRUD) | using SOS specific interfaces e.g. RegisterSensor() InsertObservation() |  HTTP POST | Code | 
+| Deleting existing sensors | HTTP DELETE | using SOS specific interfaces i.e. DeleteSensor() |  HTTP DELETE |  Code | 
+| Pagination | $top $skip $nextLink | Not Supported | limit offset count | Not Supported | 
+| Pub/Sub Support | MQTT and SensorThings MQTT Extension | Not Supported | HTTP subscription and accumulator service | Web Socket | 
+| Updating properties of existing sensors or observations | HTTP PATCH and JSON PATCH | Not Supported | HTTP PATCH and HTTP PUT | HTTP PATCH and HTTP PUT | 
+| Deleting observations | HTTP DELETE | Not Supported | HTTP DELETE |  | 
+| Linked data support | JSON-LD | Not Supported | JSON-LD in the Orion-LD extension |  | 
+| Return only the properties selected by the client | $select | Not Supported | attrs | Not Supported | 
+| Return multiple O&M entities (e.g. FeatureOfInterest and Observation) in one request/response | $expand | Not Supported |  | 
+| Security |  |  | HTTPS and acces control via PEP Proxy GE |  | 
+| Conditional Querying | yes | Not Supported | yes | Not Supported | 
+| Support for external vocabularies |  |  | yes |  | 
 
 ## Papers
 
