@@ -482,6 +482,24 @@ A record from the public parking spot endpoint of the city of Ghent
 https://data.stad.gent/explore/dataset/straatparkeerplaatsen-gent
 https://geojson.io/
 
+### Smart Waste
+
+### Smart Street Light
+
+### Smart Crossing
+
+### Traffic Passage
+
+### Air pollution
+
+### Camera
+
+### Step sharing
+
+### Wifi
+
+
+
 
 ### Sensor mapping
 
@@ -578,6 +596,8 @@ One way to detect invalid sensor addition requests is to validate the format of 
 SHACL (Shapes Constraint Language) is a language for validating RDF graphs against a set of constraints. SHACL uses a concept of 'shape graphs' which it compares to the data (represented in a 'data graph').
 
 https://www.w3.org/TR/shacl/
+
+sensor mapping placeholder
 
 <a name="webservice"/>
 
@@ -954,6 +974,8 @@ check dit: https://www.etsi.org/deliver/etsi_ts/118100_118199/118109/02.13.01_60
 | Security |  |  | HTTPS and acces control via PEP Proxy GE |  | 
 | Conditional Querying | yes | Not Supported | yes | Not Supported | 
 | Support for external vocabularies |  |  | yes |  | 
+
+
 
 ## Papers
 
