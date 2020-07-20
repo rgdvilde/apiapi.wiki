@@ -152,49 +152,355 @@ As visualisation of the ApiApi server i will set up an IOT registry which displa
 | [parkeerplaatsen](#parkeerplaatsen)
  | 
 
-### deelfietsrek
+### Bike Sharing Stations
+
+With more and more citys opting out of traffic in the centre and people being more ecological sentient, biking has become more prominent. Both private organisations as goverments work on facilitating this need by offering bikes for rent for a short period of time. Ideal for daily commuters and tourists alike, bike sharing is a common sight nowadays. 
+Two sorts of bike sharing can be destuingished: using pre designated bike stalls and free parking. When using bikestalls, bikes can be rent from designated places, for example a train station or important square, and have to be deposited in another designated stall. Another option is that bikes are use and left wherever, and by using an app the next renter is able to locate the bike. Although some other types of shared transport use the free parking option, shared bikes use pre destignated spots almost always. 
+Pracitcally, this means that bikes can be represente as hubs rather than as individual objects. No information about a single bike is needed, since most of the time all bikes are the same. The amount of bikes on a certain location hold enough information to inform consumers. Of course, individual bike information could be usefull for example for traffic flow identification, but most of the time this information is not available.
+
+#### Example: Donkey Republic in Ghent
+
+Donkey Republic, know for its orange bikes, is a private company that rents bikes all over Europe, and among others in Ghent. They use the bike hub model, where you can rent a bike in a hub, and return it to another. Donkey Republic offers two open endpoints, one that includes bike hub locations and one which includes statistics about the hubs. They are linked togehter via the station_id. Actual information includes the numbers of bikes rented, the number of bikes available and the number of bikes returning to the location. Station information includes a geographical location, both in coordinates as in address representation.
+
+```JSON
+    {
+      "datasetid": "donkey-republic-beschikbaarheid-deelfietsen-per-station",
+      "recordid": "1cde6c8aa7b60dff02a28fdb91c87d2e83a63a57",
+      "fields": {
+        "last_reported": "1594416586",
+        "num_docks_available": 3,
+        "is_renting": 1,
+        "station_id": "16707",
+        "is_installed": 1,
+        "num_bikes_available": 1,
+        "is_returning": 1
+      },
+      "record_timestamp": "2020-07-19T15:01:22.257000+00:00"
+    },
+```
+A single record taken from the Donkey Republic availability endpoint
+
+```JSON
+    {
+      "datasetid": "donkey-republic-deelfietsen-stations-locaties",
+      "recordid": "85fcd042f7e0714b605361adf0f1f64416daf310",
+      "fields": {
+        "lat": 51.0414604,
+        "geopunt": [
+          51.0414604,
+          3.739257
+        ],
+        "lon": 3.739257,
+        "name": "Keizervest 8",
+        "station_id": "16707"
+      }
+```
+A single record taken from the Donkey Republic location endpoint
 
 https://data.stad.gent/explore/dataset/donkey-republic-beschikbaarheid-deelfietsen-per-station/table/
+https://data.stad.gent/explore/dataset/donkey-republic-deelfietsen-stations-locaties/table/
+
+#### Example: Blue Bike in Ghent
+
+Blue Bike is another bike sharing operator in Ghent. Blue bike also uses the hub concept, but takes a more centralized approach. Ghent has only 3 Blue Bike stations near it major trainstation: two near Ghent Sint Pieters and one near Ghent Dampoort. While the amount of hubs is only a fraction of Donkey Republic, each hub holds dozens of bikes. Bikes can be rented using a key machine and have to be returned to the same station as rented from.
+Blue Bike offers 3 publicly available endpoints, one for each station. This means each endpoint only contains one entry with all the information of the hub. This includes the amount of bikes in use, the amount of bikes available, the amount of bikes in maintainance and the geographical loction given in coordinates.
+
+```JSON
+    {
+      "datasetid": "blue-bike-deelfietsen-gent-dampoort",
+      "recordid": "ea57a2c4ee7cebf604f6d15fe6e8c63ec41f931f",
+      "fields": {
+        "capacityinuse": 6,
+        "geometry": [
+          51.056083,
+          3.740194
+        ],
+        "capacityavailable": 56,
+        "capacitytotal": 64,
+        "capacityinmaintenance": 4,
+        "test": "Station Gent-Dampoort"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.740194,
+          51.056083
+        ]
+      },
+      "record_timestamp": "2020-07-19T15:25:00.793000+00:00"
+    }
+```
+The only record from the Blue Bike Ghent Dampoort endpoint
+
+
 https://data.stad.gent/explore/dataset/blue-bike-deelfietsen-gent-dampoort/table/
 https://data.stad.gent/explore/dataset/blue-bike-deelfietsen-gent-sint-pieters-st-denijslaan/table/
 https://data.stad.gent/explore/dataset/blue-bike-deelfietsen-gent-sint-pieters-m-hendrikaplein/table/
-https://data.stad.gent/explore/dataset/donkey-republic-deelfietsen-stations-locaties/table/
 
-### fietsrek
+
+### Public Bike stalls
+
+Although seemingly most bikes are litterel all over the sidewalk, public bike stalls are still a popular and secure way to secure your bike. Although in general a simple concept: a piece of metal secured to the ground, some more modern bike stalls are outfitted with sensor to get an idea of occupacy.
+
+#### Example: Sheltered bike stalls in Ghent 
+
+The city of Ghent has two big sheltered bike stalls, located under the Sint-Michielsbrug on the Korenmarkt and under the Emile Braunplein. Both of these bike stalls are underground and sheltered, which makes recording occupancy easier. A total of around 350 places are available. The city of Ghent provides an publicly available endpoint which holds realtime information about occupacy of these stalls. The amount of occupied and free places are given, together with the facility name. Note that there is no clear location given. While a human could deduct the location by the `facilityname`, this is not a machine clear indication at all. Besides, without an exact geogprahical location, it is hard for a machine to locate the facility. This shows already shows one of the biggest problems with publicy available data: its inconsitency
+
+```JSON
+    {
+      "datasetid": "real-time-bezettingen-fietsenstallingen-gent",
+      "recordid": "7bb687b9a8574afce64b23b91b124198cc9bd292",
+      "fields": {
+        "occupiedplaces": 141,
+        "id": "48-1",
+        "facilityname": "Korenmarkt",
+        "time": "2020-07-19T16:10:00+00:00",
+        "freeplaces": 94,
+        "totalplaces": 235
+      },
+      "record_timestamp": "2020-07-19T16:10:01.232000+00:00"
+    }
+```
+
+One of the two publicly available bike stall records.
 
 https://data.stad.gent/explore/dataset/real-time-bezettingen-fietsenstallingen-gent/table/
 
-<a name="wifi"/>
-<a name="smartlighting"/>
-<a name="camera"/>
-<a name="safecrossing"/>
+
+### Parking Garages
+
+Parking garages are one of the most efficient places to park your car in the city centre. Mostly hidden away under squares parking garages can hold hundreds of cars without being a nuance. Note that while an example of a parking garage is given, this model can be used for any form of clustered parking spots, as long as the places are viewed as one entity instead of individual (similar to bike hubs covered previously). For example fenced of squares with barriers can have a similar structure.  
+
+#### Example: Parking garages in the city of Ghent
+
+The city of Ghent provides an single publicly available endpoint with real time information about it major parking garages. A total of 6 records are available which covers the parkings in: Savaanstraat, Sint-Michiels, Sint-Pietersplein, Vrijdagmarkt, Ramen, Reep. A single record is hefty and contains a lot of information. This information includes the capacity, occupacy and location both in coordinates as address. Besides the essentials also opening times and contact information is available. Note that this information contains a lot of redundancy. For example the coordinates are given using three different notations: `latitude/longtitude` ,`geo_location` ,`geometry`. While `latitude/longtitude`  and `geo_location` are simply redundant, a parking garage is ofcourse not a geometrical point. This shows another challenge of publicly available data: everyone can give his own interpretation to keywords, wheter they are correct or not.
 
 
-<a name="parkeergarage"/>
-
-### parkeergarage
+```JSON
+    {
+      "datasetid": "bezetting-parkeergarages-real-time",
+      "recordid": "96ecf8e52ce0a558e72c7cb0514c38061387a40b",
+      "fields": {
+        "totalcapacity_test": 540,
+        "lastmodifieddate": "2016-04-12T12:57:37+00:00",
+        "open": "True",
+        "id": "12687",
+        "lastupdate": "2020-07-19T18:30:00+00:00",
+        "from": "00:00",
+        "daysopen": "[\"MONDAY\", \"TUESDAY\", \"WEDNESDAY\", \"THURSDAY\", \"FRIDAY\", \"SATURDAY\", \"SUNDAY\"]",
+        "openingtimes": "[{\"to\": \"23:59\", \"from\": \"00:00\", \"days\": [\"MONDAY\", \"TUESDAY\", \"WEDNESDAY\", \"THURSDAY\", \"FRIDAY\", \"SATURDAY\", \"SUNDAY\"]}]",
+        "suggestedfullthreshold": 2,
+        "to": "23:59",
+        "geo_location": [
+          51.04862,
+          3.72225
+        ],
+        "latitude": "51.04862",
+        "parkingserver": "{\"id\": 1005, \"name\": \"ITG Gent\"}",
+        "contactinfo": "Tel.: 09 266 29 40",
+        "description": "Savaanstraat",
+        "city": "{\"id\": 1004, \"name\": \"Gent\"}",
+        "suggestedfreethreshold": 2,
+        "capacityrounding": 1,
+        "availablecapacity": 455,
+        "address": "Savaanstraat 13\n9000 Gent",
+        "newopeningtimes": "{\"to\": \"23:59\", \"from\": \"00:00\", \"days\": [\"MONDAY\", \"TUESDAY\", \"WEDNESDAY\", \"THURSDAY\", \"FRIDAY\", \"SATURDAY\", \"SUNDAY\"]}",
+        "name": "P04 Savaanstraat",
+        "longitude": 3.72225,
+        "suggestedcapacity": "ACTUAL",
+        "parkingstatus": "{\"activeRoute\": \"\", \"lastModifiedDate\": \"19/07/2020 18:30:00\", \"availableCapacity\": 455, \"suggestedCapacity\": \"ACTUAL\", \"open\": true, \"totalCapacity\": 540}",
+        "totalcapacity": 540
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.72225,
+          51.04862
+        ]
+      },
+```
 
 https://data.stad.gent/explore/dataset/bezetting-parkeergarages-real-time/table/
 
-<a name="deelwagens"/>
 
-### deelwagens
+### Car sharing
 
-https://data.stad.gent/explore/dataset/real-time-locaties-deelwagen-partago/table/
+Car sharing is a concept that becomes increasingly popular. Since cars are expensive and ecologically taxing car sharing is a budget friendly and  green alternative for people who do not need a car frequently. The city is a perfect place to implenent this concept. City centre car traffic is being activly reduced by the goverment, and bikes and other types of transport are becoming a more convienent method to get around. This together with the scarcity and price of parking spots makes the city an interesting ground for car sharing. Car sharing mostly follows the hub concept, where groups of parking spots are designated for car sharing initiatives or certain car sharing companies. After using the car, it should be returned to its original spot. Some car sharing companies also offer (exclusivly) electrical vechicles, which makes it even more ecological. These spots should then include a charging point for the car.
+
+#### Example: Cambio
+
+Cambio is the biggest and most known provider for car sharing in Flanders. Cambio cars can be found all over Flanders. Cambio provides an publicly avaible endpoint with information about its car sharing spots. At time of writing there are 641 entries. Each entry corresponds with a hub of cars, which means multiple cars can be present in one entry. An entry contains  information about which vehicleclasses are present in the hub and the location in both coordinate as address representation. It also contains some additional information about anomalities about the spot (for example road works in progress). Also note that the endpoint does not include real time information about the availability of the cars, only about the station.
+
+```JSON
+    {
+      "datasetid": "cambio-standplaatsen",
+      "recordid": "c6ae29f0f1e399c32e4415aaa4890ce13dc7e5d2",
+      "fields": {
+        "information": "{\"access\": \"Op deze standplaats kan je de wagen zowel met de kaart als via de app openen.\", \"description\": \"Mei 2016 - Opgepast, wegens werken (van langere duur) is de standplaats iets moeilijker bereikbaar met de auto. De standplaats bereik je met de auto best via de Nationalestraat - de Schoytestraat - Rosier.\", \"location\": \"De standplaats bevindt zich op het Vleminckveld (dwarsparkeerplaatsen nabij het Mechelseplein en vlakbij kruispunt met Rosier).\"}",
+        "displayname": "Vleminckveld",
+        "name": "Vleminckveld",
+        "vehicleclasses": "[{\"displayName\": \"S Micro autom. 2+2pl\", \"id\": \"BEL-510\"}, {\"displayName\": \"S Mini\", \"id\": \"BEL-469\"}, {\"displayName\": \"XL Monovolume-5+2pl\", \"id\": \"BEL-368\"}]",
+        "stationtype": "FIXED",
+        "geoposition": "{\"latitude\": 51.21390538, \"googleZoom\": 18, \"longitude\": 4.40446347}",
+        "address": "{\"postalCode\": \"2000\", \"addressCountry\": \"BE\", \"streetAddress\": \"Vleminckveld\", \"addressLocation\": \"Antwerpen\"}",
+        "id": "22-2001"
+      },
+      "record_timestamp": "2020-06-30T22:01:29.568000+00:00"
+    }
+```
+
 https://data.stad.gent/explore/dataset/cambio-standplaatsen/table/
 
-<a name="parkeerplaatsen"/>
+#### Example: Partago
 
-### parkeerplaatsen
+Partago is a civil coorperation that provides electrical car sharing. Partago is active in several Flemish cities one of which is Ghent. Partago provides a publicly available endpoint with the realtime informaton about their cars. As of time of writing the endpoint contains 72 entries, which is substantially less than Cambio. Unlike Cambio, each record holds information about a single car. Location information is redundandly provided in four different ways as coordinates. While there are some common namings such as geoposition and geometry, they use the term `geosplitst` to denote the latitude which is uncommen. Also note that there is no information about the availability of the car, only location and model information. 
 
-https://data.stad.gent/explore/dataset/straatparkeerplaatsen-gent
 
-<a name="deelwagens"/>
-
-### deelwagens
+```JSON
+    {
+      "datasetid": "real-time-locaties-deelwagen-partago",
+      "recordid": "d9eca77178cd71ff37b27ca6a4aaf34f94d43f6b",
+      "fields": {
+        "displayname": "Partago Quark",
+        "vehicleinformation": "{\"transmissionType\": \"automatic\", \"brand\": \"Nissan\", \"fuelType\": \"electric\", \"model\": \"e-NV200 2018\"}",
+        "longitude": "3.7153185471220285",
+        "geopoints": [
+          51.0542280679,
+          3.71531854712
+        ],
+        "geosplitst": "51.05422806794596",
+        "stationtype": "free floating",
+        "geoposition": "{\"latitude\": 51.05422806794596, \"longitude\": 3.7153185471220285}"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.71531854712,
+          51.0542280679
+        ]
+      },
+      "record_timestamp": "2020-07-19T17:15:04.766000+00:00"
+    }
+```
+A single record fo the Partago endpoint
 
 https://data.stad.gent/explore/dataset/real-time-locaties-deelwagen-partago/table/
 
+
+### Public parking spots
+
+The most common way of parking is still on public parking spaces for example next to roads. These parking spaces differ from parking garages in that most of the spots are not grouped and fenced off. Due to this and the scattered nature of street side parking it makes sense to use and individual approach, where each spot is seen as its own entity. This also makes it possible to include more information about for example the parking regulations of the spot. It is possible to group adjectent spots which share characteristics. Also note that since parking spots are abundant in cities, data sets will be generally very large compared to others.
+
+#### Example: Public parking spaces in Ghent
+
+The city of Ghent provides an publicly available endpoint where it describes all public parking spots. At the time of writing there are around 14 000 entries, and each entry can hold multiple (adjectant) spots.  A single entry holds information about the location of the spot and some meta data about parking regulation. The endpoint does not provide information about the availability of the parking spot. This makes sense since parking is Ghent is not spot based, but zone based. Parking payment machines serve areas rather than spots, so exact parking information is not available. The location entry deserves some extra attention, since unlike previous examples there are several coordinate entries but no redundant information. One record holds information about both the zone (as a geojson polygon) and a point in the zone (as geosjon point).
+
+
+
+```JSON
+    {
+      "datasetid": "straatparkeerplaatsen-gent",
+      "recordid": "41dc25a257b16b2c1b3fe19f4f2f2ff5f0494989",
+      "fields": {
+        "straatcode": 90002164,
+        "pcapcode": 13693,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                3.70854505673813,
+                51.05517245645771
+              ],
+              [
+                3.708566106960181,
+                51.05510704557592
+              ],
+              [
+                3.708568942043221,
+                51.05509823693506
+              ],
+              [
+                3.708587413202072,
+                51.05504084577563
+              ],
+              [
+                3.708589259240007,
+                51.055035108293254
+              ],
+              [
+                3.708609931271314,
+                51.05503775540655
+              ],
+              [
+                3.708617158217764,
+                51.05503868031513
+              ],
+              [
+                3.708611787190684,
+                51.055055132165684
+              ],
+              [
+                3.708574750549853,
+                51.05517110128421
+              ],
+              [
+                3.708573168616632,
+                51.05517605557245
+              ],
+              [
+                3.708552823572068,
+                51.05517345081625
+              ],
+              [
+                3.70854505673813,
+                51.05517245645771
+              ]
+            ]
+          ]
+        },
+        "datum": "2019-10-15T22:00:00Z",
+        "geo_point_2d": [
+          51.0551056901,
+          3.70858109791
+        ],
+        "pregime": "2",
+        "ptype": 200,
+        "capaciteit": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.70858109791,
+          51.0551056901
+        ]
+      }
+```
+
+A record from the public parking spot endpoint of the city of Ghent
+
+https://data.stad.gent/explore/dataset/straatparkeerplaatsen-gent
+https://geojson.io/
+
+
+### Sensor mapping
+
+| Point of interest | mapped to | 
+| ---- | ---- |
+| Bike hiring station | NGSI BikeHireDockingStation | 
+| Public bike stall |  | 
+| Parking garage | NGSI OffStreetParking | 
+| Public roadside parking spot | NGSI OnStreetParking | 
+| Car sharing car |  NGSI Vehicle | 
+| Smart Waste |  NGSI WasteContainer | 
+| Smart Street Light |   | 
+| Smart Crossing |   | 
+| Traffic Passage |  NGSI TrafficFlowObserved | 
+| Air pollution |  NGSI AirQualityObserved | 
+| Camera |  | 
+| Step |  | 
+| Wifi | 
+ | 
 
 <a name="model"/>
 
