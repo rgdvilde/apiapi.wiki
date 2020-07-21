@@ -238,6 +238,7 @@ https://data.stad.gent/explore/dataset/blue-bike-deelfietsen-gent-sint-pieters-s
 https://data.stad.gent/explore/dataset/blue-bike-deelfietsen-gent-sint-pieters-m-hendrikaplein/table/
 
 
+
 ### Public Bike stalls
 
 Although seemingly most bikes are litterel all over the sidewalk, public bike stalls are still a popular and secure way to secure your bike. Although in general a simple concept: a piece of metal secured to the ground, some more modern bike stalls are outfitted with sensor to get an idea of occupacy.
@@ -484,21 +485,58 @@ https://geojson.io/
 
 ### Smart Waste
 
+Smart Waste
+
 ### Smart Street Light
+
+Smart Street Light
 
 ### Smart Crossing
 
+Smart Crossing
+
 ### Traffic Passage
+
+Traffic Passage
 
 ### Air pollution
 
+Air pollution
+
 ### Camera
+
+Camera
 
 ### Step sharing
 
+Step sharing
+
 ### Wifi
 
+Wifi
 
+### Required sensor fields
+
+In order to find a suitable candidate model for these sensors, a more in dept look at the precise requirements is nececairy. Several destictions have to be made. First it has to be noted that the main goal is to model a sensor, not its measurements. Of course, a model that is able to model both sensor as measurement is prefered. However this is not straightforward for all sensors. Some, for example the smart waste sensor, is pretty straightforward: is measures the fill rate of a trashcan. There is little variation on smart waste sensor, their goals are similar. However, some more sensors such as cameras have a much wider range of uses. Also note that for example a Traffic Passage sensor is probably implemented using a camera, but with a certain goal in mind, and that Smart Crossing could be seen as Traffic Passage but only measuring pedestrians over a zebra crossing. So these classes are not mutually exclusive, but some are more specified. Secondly note that the use of the word sensor has to be taken with a grain of salt. Of course a parking garage is more that a single sensor, but can be seen as single system in terms of measurement. I have constructed the table using 3 fields: location type,observation type,possible measurement fields. Location type describes which geometrical type the sensor has. As noted before, not all sensors are stricly sensors. For example Parking garages could be described as their actual location using a polygon while others, such as wifi sensors are located at a single point. Observation type is used to categorize the geometrical shape of the observed object. For example traffic passage sensor will do an observation about a street or part of a street while the sensor itself is simply a point. On the contrairy, a sensor in a bike stall will make an observation about itself rather than something else, which is denoted by Self. In the second case an aditional geometric description of the observed property is not required, since it is the same as the sensor itself. Under possible measurement fields i described some properties such a sensor could measure. Im some cases this is rather obvious: a bike stall sensor will probably measure occupacy. But in other cases uses can vary so much no statement can be made. 
+
+| Sensor | location type | observation type | possible measurement fields | 
+| ---- | ---- | ---- | ---- |
+| Bike Sharing Stations (hub) | Point | Self | total slots - bikes available - bikes rented | 
+| Bike Sharing Stations (bike) | Point | Self | availability | 
+| Public Bike stalls | Point or Polygon | Self | total slots - slots available | 
+| Parking Garages | Point or Polygon | Self | total slots - slots available | 
+| Car sharing (hub) | Point or Polygon | Self | total cars - cars available - type of cars available | 
+| Car sharing (car) | Point | Self | availability - type | 
+| Public parking spots | Polygon | Self | occupation - regulation | 
+| Smart Waste | Point | Self | volume - fill rate | 
+| Smart Street Light | Point | Self | activations per time | 
+| Smart Crossing | Point or Polygon | Self | passage per time | 
+| Traffic Passage | Point | Polygon and direction |  passage per type per time | 
+| Air pollution | Point | Self | air quality | 
+| Camera | Point | Polygon | varying | 
+| Step sharing(hub) | Point | Self | total slots - availability - rented | 
+| Step sharing(step) | Point | Self | availability | 
+| Wifi | Point | Circle | varying | 
 
 
 ### Sensor mapping
@@ -597,7 +635,31 @@ SHACL (Shapes Constraint Language) is a language for validating RDF graphs again
 
 https://www.w3.org/TR/shacl/
 
-sensor mapping placeholder
+### Bike Sharing Stations
+
+### Public Bike stalls
+
+### Parking Garages
+
+### Car sharing
+
+### Public parking spots
+
+### Smart Waste
+
+### Smart Street Light
+
+### Smart Crossing
+
+### Traffic Passage
+
+### Air pollution
+
+### Camera
+
+### Step sharing
+
+### Wifi
 
 <a name="webservice"/>
 
