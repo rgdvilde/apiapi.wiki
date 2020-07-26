@@ -900,7 +900,7 @@ Telraam data does not allow for straight forward mapping to the NGSI data model.
 | source | url of dataset | constant | 
 | vehicleType | car or lorry | constant | 
 | dataProvider | "https://www.telraam.net/" | constant | 
-| location | Geojson MultiLineString geometry | Location of this traffic flow observation represented by a GeoJSON geometry | 
+| location | Geojson MultiLineString geometry | path | 
 
 The NGSI TrafficFlowObserved model would not be a good match for the Telraam dataset
 
