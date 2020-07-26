@@ -132,12 +132,8 @@ I will connect my own sensor to the above mentioned ApiApi server to demonstrate
 
 As visualisation of the ApiApi server i will set up an IOT registry which displays the sensors on a map. This will be an IOT registry based the lab9k implementation: https://github.com/lab9k/Internet-of-Things-Registry
 
-<a name="IOTsensors"/>
-
 ## what are the sensors used in IOT?
 
-
-<a name="deelfietsrek"/>
 
 | sensor | 
 | ---- |
@@ -387,6 +383,7 @@ A single record fo the Partago endpoint
 
 https://data.stad.gent/explore/dataset/real-time-locaties-deelwagen-partago/table/
 
+https://opendata.brussels.be/api/records/1.0/search/?dataset=stations-cambio0&q=&rows=30
 
 ### Public parking spots
 
@@ -497,11 +494,155 @@ Smart Crossing
 
 ### Traffic Passage
 
-Traffic Passage
+Traffic passage observations are a great tool for measuring crowdedness and transportation flows. Traffic flows can be measured in numerous ways, with different levels of detail. Trafic flow measurements exists of 3 pieces of data: the amount of traffic, the point where the traffic is measured and the direction of measured traffic. Most of the time, the direction can be deducted from the location, since most roads have single way sectors. Traffic flow observations can vary in level of detail and measured traffic. One method of measuring is putting a cable over the road which registers each passant. When used in couple, the direction can be direved.  Of course, this method is only able to give the number of passants and direction, not which type of vichele. This is a method commonly used on bike roads. Another method is using a camera to reconize passing vehicles. Using this method it is possible to observe more information for example the type of vechicle. 
+
+#### Example: Telraam
+
+Telraam is a Leuven based company that uses the public to collect traffic flow data. For 85EU people are able to buy a telraam kit (which exists of a raspberry pi) and start publishing their data. Some goverments also support this initiative by providing kits free of charge, since traffic flow data can be very usefull for govermental dicisions. Tellraam publishes its data on https://telraam-api.net/. At the moment of writing there are more than x entries published, which each represent a section of street which is being observed by a telraam sensor. One entrie contains the location of the segment as geojson MultiLineString. Beside this they contain the traffic information, which is devided in pedestrian, bike, car and lorry. For each of these types they also publish an avarage. Beside this, there is also some metadata about the road such as the speed or if it is one way.
+
+```JSON
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              5.301919719088808,
+              50.94130592588302
+            ],
+            [
+              5.301931164099046,
+              50.94144497843834
+            ],
+            [
+              5.301937394040487,
+              50.94152068865956
+            ],
+            [
+              5.301972460635329,
+              50.94162765792655
+            ],
+            [
+              5.302008519731444,
+              50.94214609248029
+            ],
+            [
+              5.302024388308706,
+              50.94242533267619
+            ],
+            [
+              5.302049795812581,
+              50.94249354543871
+            ],
+            [
+              5.302115746551692,
+              50.94259703567217
+            ],
+            [
+              5.302185011911426,
+              50.94268147242851
+            ],
+            [
+              5.302225739369664,
+              50.94271620871784
+            ],
+            [
+              5.302273878289017,
+              50.94275726564794
+            ],
+            [
+              5.3022826256134366,
+              50.94276472639917
+            ],
+            [
+              5.3023351724610395,
+              50.94282343707337
+            ],
+            [
+              5.302410330845055,
+              50.942883372978535
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": 61393,
+        "speed": 50,
+        "oneway": false,
+        "road_type": "",
+        "road_speed": "",
+        "pedestrian": 17,
+        "bike": 101,
+        "car": 1328,
+        "lorry": 235,
+        "last_data_package": "2020-04-18T08:45:06.696Z",
+        "pedestrian_avg": 6,
+        "bike_avg": 17,
+        "car_avg": 106,
+        "lorry_avg": 22,
+        "car_speed_histogram": [
+          118,
+          34,
+          252,
+          420,
+          286,
+          135,
+          17,
+          68
+        ],
+        "car_speed_buckets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+```
+
+https://telraam-api.net/v0/segments/active_minimal
 
 ### Air pollution
 
-Air pollution
+Meauring air pollution is essential for both public health and the enviroment. Especially in cities, where there are a lot of cars in a small space, air quality can be very bad. Air quality is a broad term, since there are a lot of possible particles and statistics to measure.
+
+#### Example: Air pollution in Ghent
+
+The city of Ghent has several measurement stations which are placed in the eye of the European MUV project. These stations provide a real time (every 5 minutes) measurement about the air quality. The city of Ghent provides this information on an publicly available endpoint. Each station has its own entry. At the time of writing, there are 7 stations located around Ghent. One entry contains the location of the station, both in coordinates as in address. It also contains the real time measurement of several air quality statistics. These include the temperature, humidity, (fijn stof) and (stikstofdioxide). 
+
+```JSON
+{
+      "datasetid": "real-time-data-muv-monitoring-stations-recentste-waarde",
+      "recordid": "3eed7364f70aadb1affd04577f5f34b06f650bd9",
+      "fields": {
+        "p25": 1.8,
+        "naam": "Park ten Hovelaan",
+        "time": "2020-07-23T18:08:52+00:00",
+        "p10": 7.7,
+        "t": 24.05,
+        "h": 40.95,
+        "geopunt": [
+          51.014127,
+          3.77154
+        ],
+        "id": "3001092"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.77154,
+          51.014127
+        ]
+      },
+      "record_timestamp": "2020-07-23T18:10:21.346000+00:00"
+    }
+```
+https://data.stad.gent/api/records/1.0/search/?dataset=real-time-data-muv-monitoring-stations-recentste-waarde&q=&facet=id&facet=naam
 
 ### Camera
 
@@ -513,7 +654,41 @@ Step sharing
 
 ### Wifi
 
-Wifi
+These having acces to internet is essential, and since mobile internet or roaming can be expensive public wifi spots are available in most cities. Besides providing you with internet, these spots can also collect data. Even without using the wifi, some sensors are able to pick up you phone by queurying nearby devices. Using a personalized mac adress, a grid of wifi routers is able to track you around.
+
+#### Example: City of Brussels wifi spots
+
+Just like a lot of cities, the city of Brussels provides public wifi spots. They provide a publicly available endpoint which gives an overview of all of the city's wifi sensors. At the time of writing, there are 212 entries. One entrie provides information about the location of the sensor, both detailled in coordinates as in adress. Besides location, the dataset also provides the operation status of the sensor.
+
+```JSON
+    {
+      "datasetid": "wifi0",
+      "recordid": "b386eadb23f34c2f88cc682b8e7c577c14937135",
+      "fields": {
+        "emplacement": "Outdoor",
+        "statut": "OPERATIONNEL",
+        "nom_site_fr": "Place de la Monnaie",
+        "longitude": "4.35334733",
+        "latitude": "50.85000179",
+        "wifigps": [
+          50.85000179,
+          4.35334733
+        ],
+        "lieu_installation": "Place de la Monnaie - 1000 Bruxelles"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.35334733,
+          50.85000179
+        ]
+      },
+      "record_timestamp": "2019-09-04T11:13:00+00:00"
+    }
+```
+
+https://bruxellesdata.opendatasoft.com/api/records/1.0/search/?dataset=bruxelles_wifi&q=&rows=20
+https://bruxellesdata.opendatasoft.com/api/records/1.0/search/?dataset=wifi0&q=&rows=999
 
 ### Required sensor fields
 
@@ -539,26 +714,6 @@ In order to find a suitable candidate model for these sensors, a more in dept lo
 | Wifi | Point | Circle | varying | 
 
 
-### Sensor mapping
-
-| Point of interest | mapped to | 
-| ---- | ---- |
-| Bike hiring station | NGSI BikeHireDockingStation | 
-| Public bike stall |  | 
-| Parking garage | NGSI OffStreetParking | 
-| Public roadside parking spot | NGSI OnStreetParking | 
-| Car sharing car |  NGSI Vehicle | 
-| Smart Waste |  NGSI WasteContainer | 
-| Smart Street Light |   | 
-| Smart Crossing |   | 
-| Traffic Passage |  NGSI TrafficFlowObserved | 
-| Air pollution |  NGSI AirQualityObserved | 
-| Camera |  | 
-| Step |  | 
-| Wifi | 
- | 
-
-<a name="model"/>
 
 ## Sensor Description
 
@@ -635,11 +790,89 @@ SHACL (Shapes Constraint Language) is a language for validating RDF graphs again
 
 https://www.w3.org/TR/shacl/
 
+## Sensor Mapping
+
+
+
+| Point of interest | mapped to | 
+| ---- | ---- |
+| Bike hiring station | NGSI BikeHireDockingStation | 
+| Public bike stall |  | 
+| Parking garage | NGSI OffStreetParking | 
+| Public roadside parking spot | NGSI OnStreetParking | 
+| Car sharing car |  NGSI Vehicle | 
+| Smart Waste |  NGSI WasteContainer | 
+| Smart Street Light |   | 
+| Smart Crossing |   | 
+| Traffic Passage |  NGSI TrafficFlowObserved | 
+| Air pollution |  NGSI AirQualityObserved | 
+| Camera |  | 
+| Step |  | 
+| Wifi | 
+ | 
+
+Most sensors are mapped to a NGSI compliant datamodel with one expection: source is a mandatory field instead of optional. This is of course since an URL is required to be able to communicate with the endpoint. This makes it that there are a total of 4 mandatory fields: id, type, source and location/address. Of these, type and source are constants depending on the endpoints and data is provides. Id and locations/address are values each record should at least contain.
+
 ### Bike Sharing Stations
+
+
+NGSI provides an out of the box usable model for bike sharing stations: Bike Hire Docking Station. The model describe a bike hiring service with the mandatory essentials as id, location/addres and source. Besides this, the model provides optional parameters to describe the station further. It provide the ability to give information about the the exibitiants behind the station (owner, provider and contactPoint). Besides this, it is also able to hold information about the capacity of the station (totalslotnumber) and the operation status (status, openingHours). The model also provides a framework for realtime information about the station. Beside status, it is possible to model the free slots available, out of order slots and bikes available (freeSlotNumber, outOfServiceSlotNumber, availableBikeNumber).
+
+#### Example mapping: Donkey Republic in Ghent
+
+The Donkey Republic mapping is pretty much confined to the mandatory fields as the only optional fields are provider which is trivial and addres, which only gives the street name and number. Since the dataset is confined to the Ghent region, using a PostalAddress with constant fields for country and city could be considered. Do note that this is not the only public endpoint Donkey Republic provides. If the framework would support merging more than 1 endpoint into a single record, we could combine this information with the availability information to create a property rich record.
+
+| NGSI model property |  Donkey Republic property | Type  | 
+| ---- | ---- | ---- |
+| id | recordid |  path | 
+| type | "BikeHireDockingStation" |  constant | 
+| source |  url of dataset |  constant | 
+| location |  GeoProperty Point with coordinates [lon lat] |  path | 
+| address |  name |  path | 
+| provider |  "Donkey Republic" |  constant | 
+
+NGSI Bike Hire Docking station would be a fitting model to map the Donkey Republic endpoint to
+
+#### Example mapping: BlueBike in Ghent
+
+Unlike Donkey Republic, BlueBike provides its location and  availability information on a single endpoint. Because of this the Blue Bike record a wider mapping. However, this only adds a single property to the mapping: availableBikeNumber. This is becaue the Blue Bike endpoint also provides information about total bike capacity and bike capacity in maintance, which cannot be mapped to the model. Altough this is only a single additional property, bike availability is a piece of cirtical information for a bike sharing station.
+
+| NGSI model property |  Donkey Republic property | Type  | 
+| ---- | ---- | ---- |
+| id | recordid |  path | 
+| type | "BikeHireDockingStation" |  constant | 
+| source |  url of dataset |  constant | 
+| location |  Geopropery under geometry |  path | 
+| name |  test |  path | 
+| availableBikeNumber | capacityavailable | path | 
+| provider |  "Blue Bike" |  constant | 
+
+NGSI Bike Hire Docking station would be an ok model to map the BlueBike dataset to.
 
 ### Public Bike stalls
 
 ### Parking Garages
+
+NGSI provides a data model for Off Street Parking. This is defined as: "A site, off street, intended to park vehicles, managed independently and with suitable and clearly marked access points", which on papers makes it the ideal match for a Parking Garage. The model defines properties for location and many characteristics of a parking garage. Some of which are price, occupation, spot size, openings hours, etc. 
+
+#### Example: Parking garages in the city of Ghent
+
+The parking garage endpoint provides a lot of information. But as mentioned above, the Off Street Parking model is very elaborate, so mapping a lot of relevant information is rather straightforward. There are only two relevant properties the endpoint serves that cannot be mapped directly: the total sport number and opening hours. Total sport number cannot be mapped since there is simply no field in the model for this information. There is however a field for openingshours, but the endpoint does not publish in the required format, so the data would need to be tranformed in order to comply to the model. Also note that there are a few mandatory model fields (such as allowedVichcleType and requiredPermit) that are not supplied by the endpoint. Besides this, the model is able to capture a great amount of information the endpoint provides.
+
+| id | fields.id | path | 
+| ---- | ---- | ---- |
+| type | OffStreetParking | constant | 
+| source | url of endpoint | constant | 
+| dateUpated | fields.lastupdate | path | 
+| status | fields.open | path | 
+| location | geometry | path | 
+| address | fields.addres | path | 
+| description | fields.description | path | 
+| category | ParkingGarage | contant | 
+| availableSpotNumber | fields.availablecapacity | path | 
+| contactpoint | fields.contactinfo | path | 
+
+The parking garages endpoint maps great to the NGSI datamodel. 
 
 ### Car sharing
 
@@ -653,6 +886,24 @@ https://www.w3.org/TR/shacl/
 
 ### Traffic Passage
 
+
+NGSI also provides a model for traffic passage observations called Traffic Flow Observed. The model can hold information about the location of the observation, the amount and type of traffic observed and metadata about the road. Note that the model does not provide an entry for the location of the actual sensor measuring. The location of the observation is semi optional, since instead a reference to a NGSI RoadSegment can be given too.
+
+#### Example mapping: Telraam
+
+Telraam data does not allow for straight forward mapping to the NGSI data model. Not all the mandatory fields are provided and some critical information telraam provides can not be mapped. Of all the non constant fields, only location can be mapped without conversion. Since NGSI only allows for a single Vehicle named Vechicle type to be measured per entry, the id from telraam does not suffice. This is because one record would need to be mapped to 4, one for car, lorry, pedestrian and bike. This brings us to a second problematic point: the NGSI Vechicle enumeration does not provide an option for bike or pedestrian, so this information cannot be mapped. Thirdly, there telraam does not provide the mandatory information about the time of measurement. Finally the avarage passage count provided by telraam cannot be mapped to NGSI intensity, since intensity is the total amount of passage, not the avarage.
+
+| NGSI model property |  Telraam property | Type  | 
+| ---- | ---- | ---- |
+| id | properties.id | path | 
+| type | "TrafficFlowObserved" | constant | 
+| source | url of dataset | constant | 
+| vehicleType | car or lorry | constant | 
+| dataProvider | "https://www.telraam.net/" | constant | 
+| location | Geojson MultiLineString geometry | Location of this traffic flow observation represented by a GeoJSON geometry | 
+
+The NGSI TrafficFlowObserved model would not be a good match for the Telraam dataset
+
 ### Air pollution
 
 ### Camera
@@ -660,8 +911,6 @@ https://www.w3.org/TR/shacl/
 ### Step sharing
 
 ### Wifi
-
-<a name="webservice"/>
 
 ## Web services
 
@@ -1037,8 +1286,6 @@ check dit: https://www.etsi.org/deliver/etsi_ts/118100_118199/118109/02.13.01_60
 | Conditional Querying | yes | Not Supported | yes | Not Supported | 
 | Support for external vocabularies |  |  | yes |  | 
 
-
-
 ## Papers
 
 (Placeholder for a list of relevant papers)
@@ -1140,3 +1387,116 @@ This is an example of a working datapoint:
     "undefined": ""
   }
 ```
+
+## Appendix A: NGSI data models
+
+### Bike Hire Docking station
+https://fiware-datamodels.readthedocs.io/en/latest/Transportation/Bike/BikeHireDockingStation/doc/spec/index.html
+
+| property |  | explanation | 
+| ---- | ---- | ---- |
+| id | mandatory | Unique identifier | 
+| type | mandatory | Entity type. It must be equal to BikeHireDockingStation. | 
+| source | optional | A sequence of characters giving the source of the entity data. | 
+| dataProvider | optional | Specifies the URL to information about the provider of this information | 
+| dateCreated | autogenerated | Entity's creation timestamp. | 
+| dateModified | autogenerated | Last update timestamp of this entity. | 
+| location | mandatory if no address | Geolocation of the station represented by a GeoJSON (Multi)Polygon or Point. | 
+| address | mandatory if no location | Registered docking station site civic address. | 
+| name | optional | Name given to the docking station. | 
+| description | optional | Description about the bike hire docking station. | 
+| image | optional | A URL containing a photo of this docking station. | 
+| totalSlotNumber | optional | The total number of slots offered by this bike docking station. | 
+| freeSlotNumber | optional | The number of slots available for returning and parking bikes. It must lower or equal than totalSlotNumber. | 
+| outOfServiceSlotNumber | optional | The number of slots that are out of order and cannot be used to hire or park a bike. It must lower or equal than totalSlotNumber. | 
+| availableBikeNumber | optional | The number of bikes available in the bike hire docking station to be hired by users. | 
+| openingHours | optional | Opening hours of the docking station. | 
+| status | optional | Status of the bike hire docking station. | 
+| areaServed | optional | Area served by this docking station. Precise semantics can depend on the application or target city. For instance it can be a neighbourhood burough or district. | 
+| owner | optional | Bike hire docking station's owner. | 
+| provider | optional | Bike hire service provider. | 
+| contactPoint | optional | Bike hire service contact point. | 
+
+### TrafficFlow Observed
+
+| property |  | explanation | 
+| ---- | ---- | ---- |
+| id | mandatory | Unique identifier | 
+| type | mandatory | Entity type. It must be equal to TrafficFlowObserved | 
+| source | optional | A sequence of characters giving the source of the entity data | 
+| vehicleType | optional | Type of vehicle from the point of view of its structural characteristics | 
+| vehicleSubType | optional | allows to specify a sub type of vehicleType | 
+| dataProvider | optional | Specifies the URL to information about the provider of this information | 
+| location | mandatory if no address | Location of this traffic flow observation represented by a GeoJSON geometry | 
+| address | optional | Civic address of this traffic flow observation | 
+| refRoadSegment | mandatory if no location | Concerned road segment on which the observation has been mede | 
+| dateModified | autogenerated | Last update timestamp of this entity | 
+| laneId | mandatory | Lane identifier | 
+| dateObserved | mandatory | The date and time of this observation in ISO8601 UTC format | 
+| dateObservedFrom | optional | Observation period start date and time | 
+| dateObservedTo | optional | Observation period end date and time | 
+| dateCreated | autogenerated | Entity's creation timestamp | 
+| name | optional | Name given to this observation | 
+| description | optional | Description of this observation | 
+| intensity | optional | Total number of vehicles detected during this observation period | 
+| occupancy | optional | Fraction of the observation time where a vehicle has been occupying the observed laned | 
+| averageVehicleSpeed | optional | Average speed of the vehicles transiting during the observation period | 
+| averageVehicleLength | optional | Average length of the vehicles transiting during the observation period | 
+| congested | optional | Flags whether there was a traffic congestion during the observation period in the referred lane | 
+| averageHeadwayTime | optional | Average headway time. Headaway time is the time ellapsed between two consecutive vehicles | 
+| averageGapDistance | optional | Average gap distance between consecutive vehicles | 
+| laneDirection | optional | Usual direction of travel in the lane referred by this observation. | 
+| reversedLane | optional | Flags whether traffic in the lane was reversed during the observation period. | 
+
+## Off Street Parking
+https://fiware-datamodels.readthedocs.io/en/latest/Parking/OffStreetParking/doc/spec/index.html
+
+| id | mandatory | Unique identifier. | 
+| ---- | ---- | ---- |
+| type | mandatory | Entity type. It must be equal to OffStreetParking. | 
+| source | optional | A sequence of characters giving the source of the entity data. | 
+| dataProvider | optional | Specifies the URL to information about the provider of this information | 
+| dateCreated | optional | Entity's creation timestamp | 
+| dateModified | autogenerated | Last update timestamp of this entity | 
+| status | optional | Status of the parking site. | 
+| location | mandatory if no address | Geolocation of the parking site represented by a GeoJSON (Multi)Polygon or Point. | 
+| address | mandatory if no location | Registered parking site civic address. | 
+| name | mandatory | Name given to the parking site. | 
+| description | optional | Description about the parking site. | 
+| image | optional | A URL containing a photo of this parking site. | 
+| category | mandatory | Parking site's category(ies). The purpose of this field is to allow to tag generally speaking off street parking entities. Particularities and detailed descriptions should be found under the corresponding specific attributes. | 
+| allowedVehicleType | mandatory | Vehicle type(s) allowed. The first element of this array MUST be the principal vehicle type allowed. Free spot numbers of other allowed vehicle types might be reported under the attribute extraSpotNumber and through specific entities of type ParkingGroup. | 
+| requiredPermit | mandatory | This attribute captures what permit(s) might be needed to park at this site. Semantics is that at least one of these permits is needed to park. When a permit is composed by more than one item (and) they can be combined with a :. For instance residentPermit disabledPermit stays that both at the same time a resident and a disabled permit are needed to park. If the list is empty no permit is needed. | 
+| openingHours | optional | Opening hours of the parking site. | 
+| maximumParkingDuration | optional | Maximum allowed stay at site on a general basis encoded as a ISO8601 duration. An empty value or when non present indicates an indefinite duration. | 
+| chargeType | mandatory | Type(s) of charge performed by the parking site. | 
+| priceRatePerMinute | optional | Price rate per minute. | 
+| priceCurrency | optional | Price currency of price rate per minute. | 
+| acceptedPaymentMethod | optional | Accepted payment method(s). | 
+| usageScenario | optional | Usage scenario(s). Gives more details to the category attribute. | 
+| totalSpotNumber | optional | The total number of spots offered by this parking site. This number can be difficult to be obtained for those parking locations on which spots are not clearly marked by lines. | 
+| availableSpotNumber | optional | The number of spots available (including all vehicle types or reserved spaces such as those for disabled people long term parkers and so on). This might be harder to estimate at those parking locations on which spots borders are not clearly marked by lines. | 
+| measuresPeriod | optional | The measures period related to availableSpotNumber and priceRatePerMinute. | 
+| measuresPeriodUnit | optional | The measures period unit related to availableSpotNumber and priceRatePerMinute. | 
+| extraSpotNumber | optional | The number of extra spots available i.e. free. This value must aggregate free spots from all groups mentioned below A/ Those reserved for special purposes and usually require a permit. Permit details will be found at parking group level (entity of type ParkingGroup). B/ Those reserved for other vehicle types different than the principal allowed vehicle type. C/ Any other group of parking spots not subject to the general condition rules conveyed by this entity. | 
+| occupancyDetectionType | mandatory | Occupancy detection method(s). | 
+| parkingMode | optional | Parking mode(s). | 
+| averageSpotWidth | optional | The average width of parking spots. | 
+| averageSpotLength | optional | The average length of parking spots. | 
+| maximumAllowedHeight | optional | Maximum allowed height for vehicles. If there are multiple zones it will be the minimum height of all the zones. | 
+| maximumAllowedWidth | optional | Maximum allowed width for vehicles. If there are multiple zones it will be the minimum width of all the zones. | 
+| layout | optional | Parking layout. Gives more details to the category attribute. | 
+| facilities | optional | Facilities provided by this parking site. | 
+| security | optional | Security aspects provided by this parking site. | 
+| highestFloor | optional | For parking sites with multiple floor levels highest floor. | 
+| lowestFloor | optional | For parking sites with multiple floor levels lowest floor. | 
+| firstAvailableFloor | optional | Number of the floor closest to the ground which currently has available parking spots. | 
+| specialLocation | optional | If the parking site is at a special location (airport depatment store etc.) it conveys what is such special location. | 
+| reservationType | optional | Conditions for reservation. | 
+| owner | optional | Parking site's owner. | 
+| contactPoint | optional | Parking site contact point. | 
+| refParkingAccess | optional | Parking site's access point(s). | 
+| refParkingSpot | optional | Individual parking spots belonging to this offstreet parking site. | 
+| refParkingGroup | optional | Parking site's identified group(s). A group can correspond to a zone a complete storey a group of spots etc. | 
+| areaServed | optional | Area served by this parking site. Precise semantics can depend on the application or target city. For instance it can be a neighbourhood burough or district. | 
+| aggregateRating | optional | Aggregated rating for this parking site. | 
